@@ -1,6 +1,7 @@
 import { auth, currentUser } from '@clerk/nextjs/server'
-import { prisma } from '@/lib/db/prisma'
 import { redirect } from 'next/navigation'
+import { getClerkUserProfile } from '@/lib/auth/clerk-user'
+import { syncUserRecord } from '@/lib/auth/user-sync'
 
 export type UserRole = 'USER' | 'ORGANIZER' | 'MODERATOR' | 'ADMIN'
 
@@ -21,27 +22,7 @@ export async function getCurrentUser() {
     return null
   }
 
-  // Upsert user in our database
-  const user = await prisma.user.upsert({
-    where: { clerkId: userId },
-    update: {
-      email: clerkUser.emailAddresses[0]?.emailAddress || '',
-      displayName: clerkUser.firstName && clerkUser.lastName
-        ? `${clerkUser.firstName} ${clerkUser.lastName}`
-        : clerkUser.username || 'User',
-      avatarUrl: clerkUser.imageUrl,
-    },
-    create: {
-      clerkId: userId,
-      email: clerkUser.emailAddresses[0]?.emailAddress || '',
-      displayName: clerkUser.firstName && clerkUser.lastName
-        ? `${clerkUser.firstName} ${clerkUser.lastName}`
-        : clerkUser.username || 'User',
-      avatarUrl: clerkUser.imageUrl,
-      role: 'USER',
-      onboardingCompleted: false,
-    },
-  })
+  const user = await syncUserRecord(getClerkUserProfile(clerkUser))
 
   return user
 }

@@ -20,10 +20,15 @@ export default clerkMiddleware(async (auth, req) => {
     }
   }
 
-  // Pass the pathname as a header so layouts can read it server-side
-  const res = NextResponse.next()
-  res.headers.set('x-pathname', req.nextUrl.pathname)
-  return res
+  // Pass the pathname forward on the request so Server Components can read it.
+  const requestHeaders = new Headers(req.headers)
+  requestHeaders.set('x-pathname', req.nextUrl.pathname)
+
+  return NextResponse.next({
+    request: {
+      headers: requestHeaders,
+    },
+  })
 })
 
 export const config = {

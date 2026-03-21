@@ -75,6 +75,7 @@ export default function OnboardingPage() {
   const [selectedCategories, setSelectedCategories] = useState<string[]>([])
   const [address, setAddress] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitError, setSubmitError] = useState<string | null>(null)
 
   const role = COMMUNITY_ROLES.find((r) => r.id === selectedRole)
 
@@ -95,9 +96,9 @@ export default function OnboardingPage() {
 
   const handleComplete = async () => {
     setIsSubmitting(true)
+    setSubmitError(null)
     try {
-      // Save interests
-      await fetch('/api/user/onboarding', {
+      const onboardingResponse = await fetch('/api/user/onboarding', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -106,32 +107,53 @@ export default function OnboardingPage() {
         }),
       })
 
+      if (!onboardingResponse.ok) {
+        const data = await onboardingResponse.json().catch(() => null)
+        throw new Error(data?.error || 'Failed to complete onboarding')
+      }
+
       // Save address if provided
       if (address.trim()) {
-        await fetch('/api/user/address', {
+        const addressResponse = await fetch('/api/user/address', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ address: address.trim() }),
-        }).catch(() => {}) // Non-blocking
+        }).catch(() => null)
+
+        if (addressResponse && !addressResponse.ok) {
+          const data = await addressResponse.json().catch(() => null)
+          throw new Error(data?.error || 'Failed to save your address')
+        }
       }
 
-      router.push('/feed')
-      router.refresh()
-    } catch (error) {
+      router.replace('/feed')
+    } catch (error: any) {
       console.error('Onboarding error:', error)
+      setSubmitError(error.message || 'Failed to complete onboarding')
     } finally {
       setIsSubmitting(false)
     }
   }
 
   const handleSkip = async () => {
-    await fetch('/api/user/onboarding', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ interests: [], skip: true }),
-    }).catch(() => {})
-    router.push('/feed')
-    router.refresh()
+    setSubmitError(null)
+    try {
+      const response = await fetch('/api/user/onboarding', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ interests: [], skip: true }),
+      })
+
+      if (!response.ok) {
+        const data = await response.json().catch(() => null)
+        throw new Error(data?.error || 'Failed to skip onboarding')
+      }
+
+      router.replace('/feed')
+    } catch (error: any) {
+      console.error('Skip onboarding error:', error)
+      setSubmitError(error.message || 'Failed to skip onboarding')
+    }
   }
 
   // Progress
@@ -218,6 +240,11 @@ export default function OnboardingPage() {
                   <ChevronRight className="h-4 w-4" />
                 </button>
               </div>
+              {submitError ? (
+                <p className="mt-4 text-sm" style={{ color: '#b42318' }}>
+                  {submitError}
+                </p>
+              ) : null}
             </div>
           )}
 
