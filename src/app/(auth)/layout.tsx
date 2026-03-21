@@ -1,4 +1,5 @@
 import { redirect } from 'next/navigation'
+import { headers } from 'next/headers'
 import { getCurrentUser } from '@/lib/auth/server'
 import { prisma } from '@/lib/db/prisma'
 import { AppShell } from '@/components/layout/AppShell'
@@ -12,32 +13,54 @@ export default async function AuthLayout({
   try {
     user = await getCurrentUser()
   } catch (error) {
-    // DB or other server error — re-throw so Next.js shows the error boundary
-    // Do NOT redirect to /sign-in here: that creates an infinite loop when the
-    // user is authenticated with Clerk but the DB is temporarily unavailable.
-    throw error
+    console.error('[AuthLayout] getCurrentUser failed:', error)
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-co-bg px-4">
+        <div
+          className="max-w-sm rounded-[var(--radius-lg)] p-8 text-center"
+          style={{ background: 'var(--co-bg-2)', border: '1px solid var(--co-border)' }}
+        >
+          <p className="mb-2 text-lg font-semibold" style={{ color: 'var(--co-text)' }}>
+            Connection issue
+          </p>
+          <p className="mb-6 text-sm" style={{ color: 'var(--co-text-3)' }}>
+            We&apos;re having trouble reaching the database. Please try again in a moment.
+          </p>
+          <a href="/feed" className="btn btn-primary text-sm">
+            Retry
+          </a>
+        </div>
+      </div>
+    )
   }
 
   if (!user) {
     redirect('/sign-in')
   }
 
-  // Redirect to onboarding if not completed (but not if already on onboarding)
-  if (!user.onboardingCompleted) {
-    // We can't check the URL here easily in a layout, so we'll handle it in the onboarding page
+  const headersList = await headers()
+  const pathname = headersList.get('x-pathname') ?? ''
+  const isOnboarding = pathname === '/onboarding'
+
+  if (!user.onboardingCompleted && !isOnboarding) {
+    redirect('/onboarding')
   }
 
-  // Fetch user's primary address for location display
-  const primaryAddress = await prisma.userAddress.findFirst({
-    where: {
-      userId: user.id,
-      isPrimary: true,
-    },
-    select: {
-      city: true,
-      state: true,
-    },
-  })
+  let primaryAddress = null
+  try {
+    primaryAddress = await prisma.userAddress.findFirst({
+      where: {
+        userId: user.id,
+        isPrimary: true,
+      },
+      select: {
+        city: true,
+        state: true,
+      },
+    })
+  } catch (error) {
+    console.error('[AuthLayout] primaryAddress lookup failed:', error)
+  }
 
   const userWithAddress = {
     id: user.id,
