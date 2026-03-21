@@ -33,35 +33,27 @@ export function QuickActions({
 
   const handleAction = async (action: EngagementAction) => {
     if (!onEngage || isLoading) return
-
     setIsLoading(action)
 
-    // Optimistic update
     const newActions = new Set(optimisticActions)
     if (action === 'SUPPORT') {
       if (hasSupported) {
         newActions.delete('SUPPORT')
-        setOptimisticSupport((prev) => prev - 1)
+        setOptimisticSupport((p) => p - 1)
       } else {
         newActions.add('SUPPORT')
-        setOptimisticSupport((prev) => prev + 1)
+        setOptimisticSupport((p) => p + 1)
       }
     } else if (action === 'SAVE') {
-      if (hasSaved) {
-        newActions.delete('SAVE')
-      } else {
-        newActions.add('SAVE')
-      }
+      hasSaved ? newActions.delete('SAVE') : newActions.add('SAVE')
     }
     setOptimisticActions(newActions)
 
     try {
       await onEngage(action)
-    } catch (error) {
-      // Revert on error
+    } catch {
       setOptimisticActions(new Set(userActions))
       setOptimisticSupport(currentSupport)
-      console.error('Engagement action failed:', error)
     } finally {
       setIsLoading(null)
     }
@@ -69,79 +61,57 @@ export function QuickActions({
 
   const handleShare = async () => {
     const url = `${window.location.origin}/issues/${civicItemSlug}`
-
-    // Try native share API first
     if (navigator.share) {
       try {
-        await navigator.share({
-          title: 'Check out this civic issue',
-          url,
-        })
-      } catch (error) {
-        // User cancelled or share failed
-        console.log('Share cancelled')
-      }
+        await navigator.share({ title: 'Check out this civic issue', url })
+      } catch { /* cancelled */ }
     } else {
-      // Fallback: copy to clipboard
       try {
         await navigator.clipboard.writeText(url)
-        alert('Link copied to clipboard!')
-      } catch (error) {
-        console.error('Failed to copy link:', error)
-      }
+      } catch { /* failed */ }
     }
   }
 
   return (
-    <div className={cn('flex items-center gap-2', className)}>
-      {/* Save button */}
+    <div className={cn('flex items-center gap-1.5', className)}>
+      {/* Save */}
       <button
         onClick={() => handleAction('SAVE')}
-        disabled={isLoading === 'SAVE'}
+        disabled={!!isLoading}
         className={cn(
-          'inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-all',
-          'hover:scale-105 active:scale-95',
+          'inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all duration-200 active:scale-95',
           hasSaved
-            ? 'bg-orange-100 text-orange-700 hover:bg-orange-200'
-            : 'bg-slate-100 text-slate-700 hover:bg-slate-200',
-          isLoading === 'SAVE' && 'opacity-50 cursor-not-allowed'
+            ? 'bg-orange-500/15 text-orange-400 hover:bg-orange-500/20'
+            : 'bg-white/[0.04] text-zinc-500 hover:bg-white/[0.08] hover:text-zinc-300',
+          isLoading === 'SAVE' && 'opacity-50'
         )}
-        title={hasSaved ? 'Unsave' : 'Save for later'}
       >
-        <Bookmark
-          className={cn('h-4 w-4', hasSaved && 'fill-current')}
-        />
+        <Bookmark className={cn('h-3.5 w-3.5', hasSaved && 'fill-current')} />
         <span className="hidden sm:inline">{hasSaved ? 'Saved' : 'Save'}</span>
       </button>
 
-      {/* Share button */}
+      {/* Share */}
       <button
         onClick={handleShare}
-        className={cn(
-          'inline-flex items-center gap-1.5 rounded-lg bg-slate-100 px-3 py-1.5 text-sm font-medium text-slate-700 transition-all',
-          'hover:scale-105 hover:bg-slate-200 active:scale-95'
-        )}
-        title="Share"
+        className="inline-flex items-center gap-1.5 rounded-lg bg-white/[0.04] px-2.5 py-1.5 text-xs font-medium text-zinc-500 transition-all duration-200 hover:bg-white/[0.08] hover:text-zinc-300 active:scale-95"
       >
-        <Share2 className="h-4 w-4" />
+        <Share2 className="h-3.5 w-3.5" />
         <span className="hidden sm:inline">Share</span>
       </button>
 
-      {/* Support button */}
+      {/* Support */}
       <button
         onClick={() => handleAction(hasSupported ? 'UNSUPPORT' : 'SUPPORT')}
-        disabled={isLoading === 'SUPPORT'}
+        disabled={!!isLoading}
         className={cn(
-          'inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-all',
-          'hover:scale-105 active:scale-95',
+          'inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all duration-200 active:scale-95',
           hasSupported
-            ? 'bg-orange-600 text-white hover:bg-orange-700'
-            : 'bg-orange-100 text-orange-700 hover:bg-orange-200',
-          isLoading === 'SUPPORT' && 'opacity-50 cursor-not-allowed'
+            ? 'bg-orange-500 text-white hover:bg-orange-400 shadow-[0_0_12px_rgba(249,115,22,0.3)]'
+            : 'bg-orange-500/10 text-orange-400 hover:bg-orange-500/20',
+          isLoading === 'SUPPORT' && 'opacity-50'
         )}
-        title={hasSupported ? 'Unsupport' : 'Show support'}
       >
-        <Heart className={cn('h-4 w-4', hasSupported && 'fill-current')} />
+        <Heart className={cn('h-3.5 w-3.5', hasSupported && 'fill-current')} />
         <span className="font-semibold">{optimisticSupport.toLocaleString()}</span>
         <span className="hidden sm:inline">{hasSupported ? 'Supported' : 'Support'}</span>
       </button>

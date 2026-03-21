@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
-import { AlertTriangle } from 'lucide-react'
+import { AlertTriangle, RotateCcw, Home } from 'lucide-react'
 
 export default function Error({
   error,
@@ -11,55 +11,45 @@ export default function Error({
   reset: () => void
 }) {
   useEffect(() => {
-    // Log the error to an error reporting service
     console.error('Global error boundary caught:', error)
   }, [error])
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4">
-      <div className="w-full max-w-md text-center">
+    <div className="flex min-h-screen items-center justify-center bg-zinc-950 px-4">
+      {/* Ambient glow */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="orb h-[400px] w-[400px] animate-pulse-glow bg-red-600 opacity-[0.08] blur-[100px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
+      </div>
+
+      <div className="relative w-full max-w-sm text-center">
+        {/* Icon */}
         <div className="mb-6 flex justify-center">
-          <div className="rounded-full bg-red-100 p-4">
-            <AlertTriangle className="h-12 w-12 text-red-600" />
+          <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-red-500/20 bg-red-500/10">
+            <AlertTriangle className="h-8 w-8 text-red-400" />
           </div>
         </div>
 
-        <h1 className="mb-3 text-2xl font-bold text-slate-900">
-          Something went wrong
-        </h1>
-
-        <p className="mb-6 text-slate-600">
-          We encountered an unexpected error. This has been logged and we'll look into it.
+        <h1 className="mb-2 text-xl font-bold text-white">Something went wrong</h1>
+        <p className="mb-6 text-sm leading-relaxed text-zinc-500">
+          We hit an unexpected error. It&apos;s been logged and we&apos;ll look into it.
         </p>
 
         {error.digest && (
-          <p className="mb-6 text-xs text-slate-500">
-            Error ID: {error.digest}
+          <p className="mb-6 rounded-xl border border-white/[0.06] bg-white/[0.03] px-4 py-2 font-mono text-xs text-zinc-600">
+            {error.digest}
           </p>
         )}
 
-        <div className="flex flex-col gap-3">
-          <button
-            onClick={reset}
-            className="w-full rounded-lg bg-orange-600 px-6 py-3 font-medium text-white hover:bg-orange-700"
-          >
+        <div className="flex flex-col gap-2.5">
+          <button onClick={reset} className="btn-primary justify-center">
+            <RotateCcw className="h-4 w-4" />
             Try again
           </button>
-
-          <a
-            href="/feed"
-            className="w-full rounded-lg border border-slate-300 bg-white px-6 py-3 font-medium text-slate-700 hover:bg-slate-50"
-          >
-            Return to Home
+          <a href="/feed" className="btn-secondary justify-center">
+            <Home className="h-4 w-4" />
+            Return to Feed
           </a>
         </div>
-
-        <p className="mt-6 text-sm text-slate-500">
-          If this problem persists, please{' '}
-          <a href="mailto:support@rallypoint.local" className="text-orange-600 hover:text-orange-700">
-            contact support
-          </a>
-        </p>
       </div>
     </div>
   )

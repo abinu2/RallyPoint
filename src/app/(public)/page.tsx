@@ -1,227 +1,310 @@
 import Link from 'next/link'
 import { CIVIC_CATEGORIES } from '@/constants/categories'
-import { CivicItemCard } from '@/components/civic/CivicItemCard'
+import {
+  ArrowRight,
+  Zap,
+  Sparkles,
+  TrendingUp,
+  MapPin,
+  Shield,
+  Brain,
+  Users,
+  ChevronRight,
+} from 'lucide-react'
+
+const categoryIconMap: Record<string, React.ReactNode> = {
+  HOUSING: '🏠',
+  EDUCATION: '🎓',
+  TRANSIT: '🚌',
+  PUBLIC_SAFETY: '🛡️',
+  HEALTHCARE: '❤️',
+  JOBS: '💼',
+  ENVIRONMENT: '🌿',
+  CIVIL_RIGHTS: '⚖️',
+  CITY_SERVICES: '🏙️',
+  BUDGET: '💰',
+  STUDENT: '📚',
+  OTHER: '📋',
+}
+
+const categoryGradients: Record<string, string> = {
+  HOUSING: 'from-blue-500/20 to-blue-600/5 border-blue-500/20',
+  EDUCATION: 'from-purple-500/20 to-purple-600/5 border-purple-500/20',
+  TRANSIT: 'from-green-500/20 to-green-600/5 border-green-500/20',
+  PUBLIC_SAFETY: 'from-red-500/20 to-red-600/5 border-red-500/20',
+  HEALTHCARE: 'from-pink-500/20 to-pink-600/5 border-pink-500/20',
+  JOBS: 'from-amber-500/20 to-amber-600/5 border-amber-500/20',
+  ENVIRONMENT: 'from-emerald-500/20 to-emerald-600/5 border-emerald-500/20',
+  CIVIL_RIGHTS: 'from-indigo-500/20 to-indigo-600/5 border-indigo-500/20',
+  CITY_SERVICES: 'from-cyan-500/20 to-cyan-600/5 border-cyan-500/20',
+  BUDGET: 'from-yellow-500/20 to-yellow-600/5 border-yellow-500/20',
+  STUDENT: 'from-violet-500/20 to-violet-600/5 border-violet-500/20',
+  OTHER: 'from-zinc-500/20 to-zinc-600/5 border-zinc-500/20',
+}
 
 export default function LandingPage() {
   return (
     <div className="flex flex-col">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 px-4 py-24 md:py-32">
-        {/* Background pattern */}
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute inset-0" style={{
-            backgroundImage: `radial-gradient(circle at 2px 2px, rgba(255,255,255,0.15) 1px, transparent 0)`,
-            backgroundSize: '32px 32px'
-          }} />
+
+      {/* ── Hero ── */}
+      <section className="relative overflow-hidden px-4 pb-24 pt-20 md:pb-32 md:pt-28">
+        {/* Ambient orbs */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="orb h-[600px] w-[600px] animate-pulse-glow bg-orange-500 opacity-[0.12] blur-[120px] top-[-100px] left-[-100px]" />
+          <div className="orb h-[400px] w-[400px] animate-pulse-glow bg-blue-600 opacity-[0.08] blur-[100px] bottom-0 right-0" style={{ animationDelay: '1.5s' }} />
+          {/* Grid overlay */}
+          <div
+            className="absolute inset-0 opacity-[0.04]"
+            style={{
+              backgroundImage: `linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px)`,
+              backgroundSize: '64px 64px',
+            }}
+          />
         </div>
 
-        <div className="container relative mx-auto max-w-6xl">
-          <div className="grid items-center gap-12 md:grid-cols-2">
-            {/* Left: Hero content */}
-            <div>
-              <h1 className="mb-6 text-5xl font-bold leading-tight text-white md:text-6xl">
-                Your voice matters here.
-              </h1>
-              <p className="mb-8 text-xl leading-relaxed text-slate-300">
-                Discover local issues, understand their impact, and take meaningful action
-                in your community. Built for first-time voters and civic newcomers.
-              </p>
-
-              <div className="flex flex-wrap gap-4">
-                <Link
-                  href="/sign-up"
-                  className="rounded-lg bg-orange-600 px-6 py-3 font-semibold text-white shadow-lg hover:bg-orange-700"
-                >
-                  Get Started
-                </Link>
-                <Link
-                  href="/discover"
-                  className="rounded-lg border-2 border-white/20 bg-white/10 px-6 py-3 font-semibold text-white backdrop-blur-sm hover:bg-white/20"
-                >
-                  Explore Issues
-                </Link>
-              </div>
+        <div className="relative mx-auto max-w-7xl">
+          {/* Badge */}
+          <div className="mb-8 flex justify-center">
+            <div className="inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-500/10 px-4 py-1.5 text-sm font-medium text-orange-400">
+              <Zap className="h-3.5 w-3.5" fill="currentColor" />
+              Built for Arizona civic engagement
             </div>
+          </div>
 
-            {/* Right: Floating card preview */}
-            <div className="hidden md:block">
-              <div className="rotate-2 transform transition-transform hover:rotate-0">
-                <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-2xl">
-                  <div className="mb-3 flex items-center gap-2">
-                    <div className="rounded-full bg-orange-500 px-2.5 py-1 text-xs font-medium text-white">
-                      Housing
-                    </div>
-                    <span className="rounded bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">
-                      Tempe
-                    </span>
+          {/* Headline */}
+          <div className="mx-auto max-w-4xl text-center">
+            <h1 className="mb-6 text-5xl font-bold tracking-tight text-white md:text-6xl lg:text-7xl">
+              Your voice{' '}
+              <span className="gradient-text-orange">shapes</span>
+              {' '}your city
+            </h1>
+            <p className="mx-auto mb-10 max-w-2xl text-lg leading-relaxed text-zinc-400 md:text-xl">
+              Discover local civic issues, understand their impact with AI, and take meaningful action.
+              Designed for first-time voters and engaged students in Tempe, Phoenix & Maricopa County.
+            </p>
+
+            <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+              <Link
+                href="/sign-up"
+                className="btn-primary group text-base px-7 py-3"
+              >
+                Start Making Impact
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              </Link>
+              <Link
+                href="/discover"
+                className="btn-secondary text-base px-7 py-3"
+              >
+                Explore Issues
+              </Link>
+            </div>
+          </div>
+
+          {/* Hero card preview */}
+          <div className="mx-auto mt-16 max-w-2xl">
+            <div className="glass rounded-2xl p-1 shadow-[0_0_60px_rgba(249,115,22,0.1)]">
+              <div className="rounded-xl bg-zinc-900 p-5">
+                {/* Fake card header */}
+                <div className="mb-4 flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="rounded-full bg-blue-500/15 px-2.5 py-1 text-xs font-medium text-blue-400">Housing</span>
+                    <span className="rounded-full bg-white/[0.06] px-2.5 py-1 text-xs font-medium text-zinc-400">Tempe</span>
                   </div>
-                  <h3 className="mb-2 text-lg font-bold text-slate-900">
-                    Rent Stabilization Ordinance
-                  </h3>
-                  <p className="mb-3 text-sm text-slate-600">
-                    A proposed city ordinance to limit annual rent increases and provide
-                    tenant protections...
-                  </p>
-                  <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200">
-                    <div className="h-full w-3/4 bg-gradient-to-r from-orange-500 to-orange-600" />
-                  </div>
-                  <p className="mt-2 text-xs text-slate-600">234 of 500 supporters (47%)</p>
+                  <span className="flex items-center gap-1 text-xs text-emerald-400">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    Active
+                  </span>
+                </div>
+                <h3 className="mb-2 text-lg font-bold text-white">Rent Stabilization Ordinance</h3>
+                <p className="mb-4 text-sm leading-relaxed text-zinc-400">
+                  A proposed ordinance limiting annual rent increases to 3% and strengthening tenant protections across Tempe neighborhoods.
+                </p>
+                {/* Progress */}
+                <div className="mb-1.5 flex items-center justify-between text-xs text-zinc-500">
+                  <span>234 supporters</span>
+                  <span className="font-medium text-orange-400">47%</span>
+                </div>
+                <div className="progress-track">
+                  <div className="progress-fill" style={{ width: '47%' }} />
+                </div>
+                {/* Actions */}
+                <div className="mt-4 flex items-center gap-2">
+                  <button className="flex items-center gap-1.5 rounded-xl bg-orange-500/15 px-3 py-1.5 text-xs font-medium text-orange-400">
+                    ❤️ Support
+                  </button>
+                  <button className="flex items-center gap-1.5 rounded-xl bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-zinc-400">
+                    🔖 Save
+                  </button>
+                  <button className="flex items-center gap-1.5 rounded-xl bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-zinc-400">
+                    <Sparkles className="h-3 w-3 text-purple-400" />
+                    AI Summary
+                  </button>
                 </div>
               </div>
             </div>
           </div>
+
+          {/* Stats bar */}
+          <div className="mx-auto mt-12 grid max-w-2xl grid-cols-3 gap-px overflow-hidden rounded-2xl border border-white/[0.06]">
+            {[
+              { num: '2,400+', label: 'Students Engaged' },
+              { num: '180+', label: 'Issues Tracked' },
+              { num: '15', label: 'Districts Covered' },
+            ].map((stat, i) => (
+              <div key={i} className="bg-zinc-900/60 px-6 py-4 text-center backdrop-blur-sm">
+                <div className="text-2xl font-bold text-white">{stat.num}</div>
+                <div className="mt-0.5 text-xs text-zinc-500">{stat.label}</div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* How It Works */}
-      <section className="bg-white px-4 py-20">
-        <div className="container mx-auto max-w-6xl">
-          <div className="mb-12 text-center">
-            <h2 className="mb-4 text-4xl font-bold text-slate-900">How It Works</h2>
-            <p className="text-lg text-slate-600">
-              Making civic participation accessible and impactful
+      {/* ── How It Works ── */}
+      <section className="relative px-4 py-24">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-14 text-center">
+            <p className="section-label mb-3">How It Works</p>
+            <h2 className="display-sm text-white">
+              Civic participation,{' '}
+              <span className="gradient-text-orange">redesigned</span>
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-zinc-400">
+              From discovering local issues to taking real action — all in one place
             </p>
           </div>
 
-          <div className="grid gap-8 md:grid-cols-4">
+          <div className="grid gap-4 md:grid-cols-4">
             {[
               {
-                step: '1',
+                step: '01',
+                icon: <MapPin className="h-5 w-5" />,
                 title: 'Discover',
-                description: 'Find local issues relevant to your community and interests',
-                icon: '🔍',
+                description: 'Find local issues relevant to your neighborhood, interests, and district',
+                color: 'text-blue-400 bg-blue-500/10 border-blue-500/20',
               },
               {
-                step: '2',
+                step: '02',
+                icon: <Brain className="h-5 w-5" />,
                 title: 'Understand',
-                description: 'Get AI-powered summaries that break down complex policies',
-                icon: '💡',
+                description: 'Claude AI breaks down complex policies into plain language you can act on',
+                color: 'text-purple-400 bg-purple-500/10 border-purple-500/20',
               },
               {
-                step: '3',
+                step: '03',
+                icon: <Zap className="h-5 w-5" />,
                 title: 'Engage',
-                description: 'Take action through our progressive engagement ladder',
-                icon: '✊',
+                description: 'Take action through a progressive engagement ladder — from learning to leading',
+                color: 'text-orange-400 bg-orange-500/10 border-orange-500/20',
               },
               {
-                step: '4',
+                step: '04',
+                icon: <TrendingUp className="h-5 w-5" />,
                 title: 'Impact',
-                description: 'Track your civic participation and community influence',
-                icon: '📊',
+                description: 'Track your civic participation and see your community influence grow',
+                color: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
               },
             ].map((step, i) => (
               <div
                 key={i}
-                className="group relative rounded-xl border-2 border-slate-200 bg-white p-6 transition-all hover:border-orange-500 hover:shadow-lg"
+                className="card group p-6 hover:border-white/[0.14]"
               >
-                <div className="mb-4 text-5xl">{step.icon}</div>
-                <div className="mb-2 flex items-center gap-2">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-orange-600 text-sm font-bold text-white">
-                    {step.step}
+                <div className={`mb-4 inline-flex rounded-xl border p-2.5 ${step.color}`}>
+                  {step.icon}
+                </div>
+                <div className="mb-2 text-xs font-semibold text-zinc-700">{step.step}</div>
+                <h3 className="mb-2 text-base font-bold text-white">{step.title}</h3>
+                <p className="text-sm leading-relaxed text-zinc-500">{step.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Categories ── */}
+      <section className="px-4 py-24">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-14 text-center">
+            <p className="section-label mb-3">12 Issue Categories</p>
+            <h2 className="display-sm text-white">
+              See what&apos;s happening{' '}
+              <span className="gradient-text">near you</span>
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+            {CIVIC_CATEGORIES.map((category) => {
+              const gradient = categoryGradients[category.value] || categoryGradients.OTHER
+              const icon = categoryIconMap[category.value] || '📋'
+              return (
+                <Link
+                  key={category.value}
+                  href={`/discover?category=${category.value}`}
+                  className={`group flex flex-col gap-3 rounded-2xl border bg-gradient-to-br p-5 transition-all duration-300 ${gradient} hover:-translate-y-0.5 hover:shadow-[0_8px_32px_rgba(0,0,0,0.4)]`}
+                >
+                  <span className="text-2xl">{icon}</span>
+                  <div>
+                    <h3 className="font-semibold text-white">{category.label}</h3>
+                    <p className="mt-0.5 text-xs leading-relaxed text-zinc-500">{category.description}</p>
                   </div>
-                  <h3 className="text-xl font-bold text-slate-900">{step.title}</h3>
-                </div>
-                <p className="text-slate-600">{step.description}</p>
-              </div>
-            ))}
+                  <div className="flex items-center gap-1 text-xs text-zinc-600 transition-colors group-hover:text-zinc-400">
+                    Explore <ChevronRight className="h-3 w-3" />
+                  </div>
+                </Link>
+              )
+            })}
           </div>
         </div>
       </section>
 
-      {/* Issue Categories */}
-      <section className="bg-slate-50 px-4 py-20">
-        <div className="container mx-auto max-w-6xl">
-          <div className="mb-12 text-center">
-            <h2 className="mb-4 text-4xl font-bold text-slate-900">
-              See what's happening near you
-            </h2>
-            <p className="text-lg text-slate-600">
-              Explore civic issues across 12 key categories
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
-            {CIVIC_CATEGORIES.map((category) => (
-              <Link
-                key={category.value}
-                href={`/discover?category=${category.value}`}
-                className="group flex flex-col items-center gap-3 rounded-xl border-2 border-slate-200 bg-white p-6 transition-all hover:border-orange-500 hover:shadow-lg"
-              >
-                <div className={`rounded-lg ${category.color} p-3 text-2xl`}>
-                  {category.icon}
-                </div>
-                <div className="text-center">
-                  <h3 className="font-semibold text-slate-900">{category.label}</h3>
-                  <p className="mt-1 text-xs text-slate-600">{category.description}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
+      {/* ── Feature Highlights ── */}
+      <section className="relative overflow-hidden px-4 py-24">
+        <div className="pointer-events-none absolute inset-0">
+          <div className="orb h-[500px] w-[500px] animate-pulse-glow bg-purple-600 opacity-[0.07] blur-[100px] -top-20 right-0" />
         </div>
-      </section>
-
-      {/* Impact Stats */}
-      <section className="bg-gradient-to-br from-orange-600 to-orange-700 px-4 py-20 text-white">
-        <div className="container mx-auto max-w-6xl">
-          <div className="mb-12 text-center">
-            <h2 className="mb-4 text-4xl font-bold">Making an Impact</h2>
-            <p className="text-lg text-orange-100">
-              Join thousands of engaged citizens in Arizona
-            </p>
-          </div>
-
-          <div className="grid gap-8 md:grid-cols-3">
-            {[
-              { number: '2,400+', label: 'Students Engaged' },
-              { number: '180+', label: 'Local Issues Tracked' },
-              { number: '15', label: 'Districts Covered' },
-            ].map((stat, i) => (
-              <div key={i} className="text-center">
-                <div className="mb-2 text-5xl font-bold">{stat.number}</div>
-                <div className="text-lg text-orange-100">{stat.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Trust & Safety */}
-      <section className="bg-white px-4 py-20">
-        <div className="container mx-auto max-w-4xl">
-          <div className="mb-12 text-center">
-            <h2 className="mb-4 text-4xl font-bold text-slate-900">
-              Built for real civic participation
+        <div className="relative mx-auto max-w-7xl">
+          <div className="mb-14 text-center">
+            <p className="section-label mb-3">Built Different</p>
+            <h2 className="display-sm text-white">
+              Real civic participation,{' '}
+              <span className="gradient-text-orange">not noise</span>
             </h2>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-4 md:grid-cols-2">
             {[
               {
+                icon: <Shield className="h-5 w-5 text-emerald-400" />,
+                bg: 'bg-emerald-500/10 border-emerald-500/20',
                 title: 'Verified Actions',
-                description: 'All civic items are verified by organizers or officials',
-                icon: '✓',
+                description: 'Every civic item is verified by organizers or local officials before it appears in the feed.',
               },
               {
+                icon: <Brain className="h-5 w-5 text-purple-400" />,
+                bg: 'bg-purple-500/10 border-purple-500/20',
                 title: 'AI Transparency',
-                description: 'Summaries are clearly labeled and link to original sources',
-                icon: '🤖',
+                description: 'Claude AI summaries are clearly labeled, cite original sources, and cover multiple perspectives.',
               },
               {
-                title: 'Community Moderation',
-                description: 'Automated and human moderation keeps discussions constructive',
-                icon: '🛡️',
+                icon: <Users className="h-5 w-5 text-blue-400" />,
+                bg: 'bg-blue-500/10 border-blue-500/20',
+                title: 'Moderated Community',
+                description: 'AI-assisted and human moderation keep discussions constructive and productive.',
               },
               {
-                title: 'No Spam',
-                description: 'Fraud detection and rate limiting prevent abuse',
-                icon: '🚫',
+                icon: <Sparkles className="h-5 w-5 text-orange-400" />,
+                bg: 'bg-orange-500/10 border-orange-500/20',
+                title: 'Fraud-Free',
+                description: 'Real-time fraud detection and rate limiting prevent signature abuse and bad actors.',
               },
             ].map((feature, i) => (
-              <div key={i} className="flex gap-4 rounded-xl border border-slate-200 p-6">
-                <div className="text-3xl">{feature.icon}</div>
+              <div key={i} className="card flex gap-4 p-6 hover:border-white/[0.14]">
+                <div className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${feature.bg}`}>
+                  {feature.icon}
+                </div>
                 <div>
-                  <h3 className="mb-2 font-semibold text-slate-900">{feature.title}</h3>
-                  <p className="text-sm text-slate-600">{feature.description}</p>
+                  <h3 className="mb-1.5 font-semibold text-white">{feature.title}</h3>
+                  <p className="text-sm leading-relaxed text-zinc-500">{feature.description}</p>
                 </div>
               </div>
             ))}
@@ -229,27 +312,31 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Final CTA */}
-      <section className="bg-slate-900 px-4 py-20">
-        <div className="container mx-auto max-w-3xl text-center">
-          <h2 className="mb-6 text-4xl font-bold text-white">
+      {/* ── CTA ── */}
+      <section className="relative overflow-hidden px-4 py-24">
+        <div className="pointer-events-none absolute inset-0">
+          <div className="orb h-[600px] w-[600px] animate-pulse-glow bg-orange-500 opacity-[0.12] blur-[120px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
+        </div>
+        <div className="relative mx-auto max-w-2xl text-center">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-500/10 px-4 py-1.5 text-sm font-medium text-orange-400">
+            <Zap className="h-3.5 w-3.5" fill="currentColor" />
+            Free for Arizona students & residents
+          </div>
+          <h2 className="mb-5 text-4xl font-bold tracking-tight text-white md:text-5xl">
             Ready to make your voice heard?
           </h2>
-          <p className="mb-8 text-lg text-slate-300">
-            Join RallyPoint and start engaging with your local community today
+          <p className="mb-8 text-lg text-zinc-400">
+            Join thousands of engaged Arizonans taking action on the issues that matter most
           </p>
-          <Link
-            href="/sign-up"
-            className="inline-block rounded-lg bg-orange-600 px-8 py-4 text-lg font-semibold text-white shadow-lg hover:bg-orange-700"
-          >
-            Get Started Free
-          </Link>
-          <p className="mt-4 text-sm text-slate-400">
-            Already have an account?{' '}
-            <Link href="/sign-in" className="text-orange-400 hover:text-orange-300">
-              Sign in
+          <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+            <Link href="/sign-up" className="btn-primary group text-base px-8 py-3.5">
+              Get Started Free
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
-          </p>
+            <Link href="/sign-in" className="text-sm text-zinc-500 hover:text-zinc-300 transition-colors">
+              Already have an account? Sign in
+            </Link>
+          </div>
         </div>
       </section>
     </div>

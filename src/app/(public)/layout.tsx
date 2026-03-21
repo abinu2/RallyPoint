@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { Footer } from '@/components/layout/Footer'
 import { UserButton } from '@clerk/nextjs'
 import { auth } from '@clerk/nextjs/server'
+import { Zap } from 'lucide-react'
 
 export default async function PublicLayout({
   children,
@@ -17,62 +18,42 @@ export default async function PublicLayout({
   }
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col bg-zinc-950">
       {/* Top bar */}
-      <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/80 backdrop-blur-sm">
-        <div className="container mx-auto flex h-16 items-center justify-between px-4">
-          <Link href="/" className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-600">
-              <svg
-                className="h-5 w-5 text-white"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-                />
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-                />
-              </svg>
+      <header className="sticky top-0 z-50 border-b border-white/[0.06] bg-zinc-950/80 backdrop-blur-2xl">
+        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 md:px-6">
+          {/* Logo */}
+          <Link href="/" className="flex items-center gap-2.5 group">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-orange-500 to-orange-600 transition-all duration-200 group-hover:shadow-[0_0_16px_rgba(249,115,22,0.4)]">
+              <Zap className="h-4 w-4 text-white" fill="currentColor" />
             </div>
-            <span className="text-xl font-bold text-slate-900">RallyPoint</span>
+            <span className="text-[15px] font-bold tracking-tight text-white">RallyPoint</span>
           </Link>
 
-          <nav className="hidden items-center gap-6 md:flex">
-            <Link
-              href="/discover"
-              className="text-sm font-medium text-slate-700 hover:text-slate-900"
-            >
-              Explore Issues
-            </Link>
-            <Link
-              href="/about"
-              className="text-sm font-medium text-slate-700 hover:text-slate-900"
-            >
-              How It Works
-            </Link>
-            <Link
-              href="/community"
-              className="text-sm font-medium text-slate-700 hover:text-slate-900"
-            >
-              Community
-            </Link>
+          {/* Desktop Nav */}
+          <nav className="hidden items-center gap-1 md:flex">
+            {[
+              { href: '/discover', label: 'Explore' },
+              { href: '/about', label: 'How It Works' },
+              { href: '/community', label: 'Community' },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="rounded-lg px-3.5 py-2 text-sm font-medium text-zinc-400 transition-all duration-200 hover:bg-white/[0.06] hover:text-zinc-200"
+              >
+                {item.label}
+              </Link>
+            ))}
           </nav>
 
-          <div className="flex items-center gap-3">
+          {/* Auth actions */}
+          <div className="flex items-center gap-2">
             {userId ? (
               <>
                 <Link
                   href="/feed"
-                  className="rounded-lg bg-orange-600 px-4 py-2 text-sm font-medium text-white hover:bg-orange-700"
+                  className="btn-primary text-sm"
                 >
                   Go to Feed
                 </Link>
@@ -82,13 +63,13 @@ export default async function PublicLayout({
               <>
                 <Link
                   href="/sign-in"
-                  className="text-sm font-medium text-slate-700 hover:text-slate-900"
+                  className="hidden rounded-lg px-3.5 py-2 text-sm font-medium text-zinc-400 transition-all hover:text-zinc-200 md:block"
                 >
                   Sign In
                 </Link>
                 <Link
                   href="/sign-up"
-                  className="rounded-lg bg-orange-600 px-4 py-2 text-sm font-medium text-white hover:bg-orange-700"
+                  className="btn-primary text-sm"
                 >
                   Get Started
                 </Link>

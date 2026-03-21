@@ -1,122 +1,100 @@
 import Link from 'next/link'
+import { Zap } from 'lucide-react'
 
 export function Footer() {
   return (
-    <footer className="border-t border-slate-200 bg-white">
-      <div className="container mx-auto px-4 py-12">
-        <div className="grid gap-8 md:grid-cols-4">
+    <footer className="border-t border-white/[0.06] bg-zinc-950">
+      <div className="mx-auto max-w-7xl px-4 py-12 md:px-6">
+        <div className="grid gap-10 md:grid-cols-4">
           {/* Brand */}
           <div className="md:col-span-1">
-            <div className="flex items-center gap-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-600">
-                <svg
-                  className="h-5 w-5 text-white"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-                  />
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-                  />
-                </svg>
+            <div className="flex items-center gap-2.5">
+              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-orange-500 to-orange-600">
+                <Zap className="h-4 w-4 text-white" fill="currentColor" />
               </div>
-              <span className="text-xl font-bold text-slate-900">RallyPoint</span>
+              <span className="text-[15px] font-bold text-white">RallyPoint</span>
             </div>
-            <p className="mt-3 text-sm text-slate-600">
-              Built for civic engagement
+            <p className="mt-3 text-sm leading-relaxed text-zinc-600">
+              Civic engagement for Tempe, Phoenix &amp; Maricopa County.
             </p>
+            <div className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-orange-500/20 bg-orange-500/5 px-3 py-1 text-xs font-medium text-orange-500/70">
+              🌵 Arizona First
+            </div>
           </div>
 
           {/* Product */}
           <div>
-            <h3 className="mb-3 text-sm font-semibold text-slate-900">Product</h3>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <Link href="/discover" className="text-slate-600 hover:text-slate-900">
-                  Discover Issues
-                </Link>
-              </li>
-              <li>
-                <Link href="/community" className="text-slate-600 hover:text-slate-900">
-                  Community
-                </Link>
-              </li>
-              <li>
-                <Link href="/about" className="text-slate-600 hover:text-slate-900">
-                  How It Works
-                </Link>
-              </li>
+            <h3 className="section-label mb-4">Product</h3>
+            <ul className="space-y-3 text-sm">
+              {[
+                { href: '/discover', label: 'Discover Issues' },
+                { href: '/community', label: 'Community' },
+                { href: '/about', label: 'How It Works' },
+              ].map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="text-zinc-600 transition-colors hover:text-zinc-300">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           {/* Resources */}
           <div>
-            <h3 className="mb-3 text-sm font-semibold text-slate-900">Resources</h3>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <Link href="/about" className="text-slate-600 hover:text-slate-900">
-                  About
-                </Link>
-              </li>
-              <li>
-                <Link href="/privacy" className="text-slate-600 hover:text-slate-900">
-                  Privacy Policy
-                </Link>
-              </li>
-              <li>
-                <Link href="/terms" className="text-slate-600 hover:text-slate-900">
-                  Terms of Service
-                </Link>
-              </li>
+            <h3 className="section-label mb-4">Resources</h3>
+            <ul className="space-y-3 text-sm">
+              {[
+                { href: '/about', label: 'About' },
+                { href: '/privacy', label: 'Privacy Policy' },
+                { href: '/terms', label: 'Terms of Service' },
+              ].map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="text-zinc-600 transition-colors hover:text-zinc-300">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           {/* Connect */}
           <div>
-            <h3 className="mb-3 text-sm font-semibold text-slate-900">Connect</h3>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <Link href="/contact" className="text-slate-600 hover:text-slate-900">
-                  Contact Us
-                </Link>
-              </li>
-              <li>
-                <a
-                  href="https://github.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-slate-600 hover:text-slate-900"
-                >
-                  GitHub
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://twitter.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-slate-600 hover:text-slate-900"
-                >
-                  Twitter
-                </a>
-              </li>
+            <h3 className="section-label mb-4">Connect</h3>
+            <ul className="space-y-3 text-sm">
+              {[
+                { href: '/contact', label: 'Contact' },
+                { href: 'https://github.com', label: 'GitHub', external: true },
+                { href: 'https://twitter.com', label: 'Twitter', external: true },
+              ].map((link) => (
+                <li key={link.href}>
+                  {'external' in link && link.external ? (
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-zinc-600 transition-colors hover:text-zinc-300"
+                    >
+                      {link.label}
+                    </a>
+                  ) : (
+                    <Link href={link.href} className="text-zinc-600 transition-colors hover:text-zinc-300">
+                      {link.label}
+                    </Link>
+                  )}
+                </li>
+              ))}
             </ul>
           </div>
         </div>
 
         {/* Bottom */}
-        <div className="mt-12 border-t border-slate-200 pt-8 text-center text-sm text-slate-600">
-          <p>
+        <div className="mt-10 border-t border-white/[0.06] pt-8 flex flex-col items-center gap-2 text-center sm:flex-row sm:justify-between">
+          <p className="text-xs text-zinc-700">
             &copy; {new Date().getFullYear()} RallyPoint. Built for civic participation.
+          </p>
+          <p className="text-xs text-zinc-700">
+            Powered by Claude AI · Serving Arizona
           </p>
         </div>
       </div>

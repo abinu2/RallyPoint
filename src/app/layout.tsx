@@ -5,7 +5,11 @@ import '@/styles/globals.css'
 import { Toaster } from '@/components/ui/Toaster'
 import { defaultMetadata } from '@/lib/seo/metadata'
 
-const inter = Inter({ subsets: ['latin'] })
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+  display: 'swap',
+})
 
 export const metadata: Metadata = defaultMetadata
 
@@ -16,8 +20,8 @@ export default function RootLayout({
 }) {
   return (
     <ClerkProvider>
-      <html lang="en">
-        <body className={inter.className}>
+      <html lang="en" className={inter.variable}>
+        <body className={`${inter.className} min-h-screen bg-zinc-950`}>
           {children}
           <Toaster />
         </body>

@@ -1,5 +1,6 @@
 import { LucideIcon } from 'lucide-react'
 import { cn } from '@/lib/utils/cn'
+import Link from 'next/link'
 
 interface EmptyStateProps {
   icon?: LucideIcon
@@ -23,40 +24,32 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        'flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 p-12 text-center',
+        'flex flex-col items-center justify-center rounded-2xl border border-white/[0.06] bg-zinc-900/50 p-16 text-center',
         className
       )}
     >
       {Icon && (
-        <div className="mb-4 rounded-full bg-slate-100 p-4">
-          <Icon className="h-8 w-8 text-slate-400" />
+        <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl border border-white/[0.08] bg-white/[0.04]">
+          <Icon className="h-7 w-7 text-zinc-600" />
         </div>
       )}
 
-      <h3 className="mb-2 text-lg font-semibold text-slate-900">{title}</h3>
+      <h3 className="mb-2 text-base font-semibold text-zinc-200">{title}</h3>
 
       {description && (
-        <p className="mb-6 max-w-md text-sm text-slate-600">{description}</p>
+        <p className="mb-7 max-w-sm text-sm leading-relaxed text-zinc-500">{description}</p>
       )}
 
       {action && (
-        <>
-          {action.href ? (
-            <a
-              href={action.href}
-              className="inline-flex items-center gap-2 rounded-lg bg-orange-600 px-6 py-3 font-medium text-white hover:bg-orange-700"
-            >
-              {action.label}
-            </a>
-          ) : (
-            <button
-              onClick={action.onClick}
-              className="inline-flex items-center gap-2 rounded-lg bg-orange-600 px-6 py-3 font-medium text-white hover:bg-orange-700"
-            >
-              {action.label}
-            </button>
-          )}
-        </>
+        action.href ? (
+          <Link href={action.href} className="btn-primary">
+            {action.label}
+          </Link>
+        ) : (
+          <button onClick={action.onClick} className="btn-primary">
+            {action.label}
+          </button>
+        )
       )}
     </div>
   )

@@ -1,6 +1,6 @@
 import { formatDeadline, getDeadlineUrgency } from '@/lib/utils/format'
 import { cn } from '@/lib/utils/cn'
-import { Clock, XCircle } from 'lucide-react'
+import { Clock, XCircle, AlertTriangle } from 'lucide-react'
 
 interface DeadlineChipProps {
   deadline: Date | null
@@ -8,38 +8,40 @@ interface DeadlineChipProps {
   showIcon?: boolean
 }
 
-export function DeadlineChip({
-  deadline,
-  className,
-  showIcon = true,
-}: DeadlineChipProps) {
-  if (!deadline) {
-    return null
-  }
+export function DeadlineChip({ deadline, className, showIcon = true }: DeadlineChipProps) {
+  if (!deadline) return null
 
   const urgency = getDeadlineUrgency(deadline)
-  const formattedDeadline = formatDeadline(deadline)
+  const formatted = formatDeadline(deadline)
 
-  const urgencyStyles = {
-    critical: 'bg-red-100 text-red-800 border-red-200',
-    high: 'bg-orange-100 text-orange-800 border-orange-200',
-    medium: 'bg-yellow-100 text-yellow-800 border-yellow-200',
-    low: 'bg-green-100 text-green-800 border-green-200',
-    ended: 'bg-slate-100 text-slate-600 border-slate-200',
+  const styles = {
+    critical: 'bg-red-500/10 border-red-500/25 text-red-400',
+    high: 'bg-orange-500/10 border-orange-500/25 text-orange-400',
+    medium: 'bg-yellow-500/10 border-yellow-500/25 text-yellow-400',
+    low: 'bg-zinc-800/60 border-white/[0.06] text-zinc-400',
+    ended: 'bg-zinc-800/40 border-white/[0.04] text-zinc-600',
   }
 
-  const Icon = urgency === 'ended' ? XCircle : Clock
+  const icons = {
+    critical: AlertTriangle,
+    high: Clock,
+    medium: Clock,
+    low: Clock,
+    ended: XCircle,
+  }
+
+  const Icon = icons[urgency]
 
   return (
     <div
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-sm font-medium',
-        urgencyStyles[urgency],
+        'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium',
+        styles[urgency],
         className
       )}
     >
-      {showIcon && <Icon className="h-3.5 w-3.5" />}
-      <span>{formattedDeadline}</span>
+      {showIcon && <Icon className="h-3 w-3" />}
+      <span>{formatted}</span>
     </div>
   )
 }
