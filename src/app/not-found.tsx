@@ -23,7 +23,7 @@ export default function NotFound() {
 
         <div className="flex flex-col gap-3">
           <Link
-            href="/feed"
+            href="/"
             className="inline-flex items-center justify-center gap-2 rounded-lg bg-orange-600 px-6 py-3 font-medium text-white hover:bg-orange-700"
           >
             <Home className="h-4 w-4" />

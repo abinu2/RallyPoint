@@ -12,6 +12,7 @@ import { AISummarySection } from '@/components/civic/AISummarySection'
 import { CommunityDiscussion } from '@/components/community/CommunityDiscussion'
 import { ArrowLeft, ExternalLink, CheckCircle2, Users } from 'lucide-react'
 import { EngagementAction, ThreadType } from '@prisma/client'
+import { notFound } from 'next/navigation'
 
 export default function IssueDetailPage() {
   const params = useParams()
@@ -102,14 +103,7 @@ export default function IssueDetailPage() {
   }
 
   if (!item) {
-    return (
-      <div className="container mx-auto px-4 py-8 text-center">
-        <h1 className="text-2xl font-bold text-slate-900">Issue not found</h1>
-        <Link href="/feed" className="mt-4 inline-block text-orange-600 hover:text-orange-700">
-          ← Back to Feed
-        </Link>
-      </div>
-    )
+    notFound()
   }
 
   return (

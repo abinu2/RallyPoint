@@ -56,7 +56,7 @@ export default function Error({
 
         <p className="mt-6 text-sm text-slate-500">
           If this problem persists, please{' '}
-          <a href="mailto:support@rallypoint.local" className="text-orange-600 hover:text-orange-700">
+          <a href="/contact" className="text-orange-600 hover:text-orange-700">
             contact support
           </a>
         </p>
