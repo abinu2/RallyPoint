@@ -16,15 +16,15 @@ const envSchema = z.object({
   // Database
   DATABASE_URL: z.string().url('DATABASE_URL must be a valid PostgreSQL connection string'),
 
-  // Redis
-  REDIS_URL: z.string().url('REDIS_URL must be a valid Redis connection string'),
+  // Redis — optional, caching degrades gracefully if unavailable
+  REDIS_URL: z.string().url('REDIS_URL must be a valid Redis connection string').optional().default('redis://localhost:6379'),
 
   // Clerk Authentication
   NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: z
     .string()
     .min(1, 'NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY is required'),
   CLERK_SECRET_KEY: z.string().min(1, 'CLERK_SECRET_KEY is required'),
-  CLERK_WEBHOOK_SECRET: z.string().min(1, 'CLERK_WEBHOOK_SECRET is required for webhook security'),
+  CLERK_WEBHOOK_SECRET: z.string().optional(),
 
 
   // Application URLs
