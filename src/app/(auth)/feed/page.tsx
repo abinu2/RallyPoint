@@ -30,7 +30,6 @@ export default function FeedPage() {
   const searchParams = useSearchParams()
   const router = useRouter()
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const [items, setItems] = useState<any[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [page, setPage] = useState(1)
