@@ -22,28 +22,24 @@ export default function ImpactPage() {
       try {
         const res = await fetch('/api/user/impact')
         const data = await res.json()
-
-        if (data.success) {
-          setImpact(data.data)
-        }
+        if (data.success) setImpact(data.data)
       } catch (error) {
         console.error('Failed to fetch impact:', error)
       } finally {
         setIsLoading(false)
       }
     }
-
     fetchImpact()
   }, [])
 
   if (isLoading) {
     return (
-      <div className="container mx-auto px-4 py-8">
+      <div className="mx-auto max-w-6xl px-4 py-8 md:px-6">
         <div className="animate-pulse space-y-6">
-          <div className="h-8 w-48 rounded bg-slate-200" />
-          <div className="grid gap-6 md:grid-cols-4">
+          <div className="skeleton h-8 w-48" />
+          <div className="grid gap-4 md:grid-cols-4">
             {Array.from({ length: 4 }).map((_, i) => (
-              <div key={i} className="h-32 rounded-xl bg-slate-200" />
+              <div key={i} className="skeleton h-32 rounded-[var(--radius-lg)]" />
             ))}
           </div>
         </div>
@@ -52,88 +48,80 @@ export default function ImpactPage() {
   }
 
   return (
-    <div className="container mx-auto px-4 py-8">
+    <div className="mx-auto max-w-6xl px-4 py-8 md:px-6">
       {/* Header */}
       <div className="mb-8">
-        <h1 className="mb-2 text-3xl font-bold text-slate-900">Your Impact</h1>
-        <p className="text-slate-600">
-          Track your civic engagement and see how you're making a difference
+        <h1 className="display mb-1" style={{ fontSize: 'var(--fs-2xl)', color: 'var(--co-text)' }}>
+          Your Impact
+        </h1>
+        <p style={{ color: 'var(--co-text-3)' }}>
+          Track your civic engagement and see how you&apos;re making a difference
         </p>
       </div>
 
       {/* Stats Grid */}
-      <div className="mb-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-        <StatCard
-          icon={Eye}
-          label="Issues Viewed"
-          value={impact?.totals?.issuesViewed || 0}
-          color="blue"
-        />
-        <StatCard
-          icon={Bookmark}
-          label="Issues Saved"
-          value={impact?.totals?.issuesSaved || 0}
-          color="orange"
-        />
-        <StatCard
-          icon={Heart}
-          label="Issues Supported"
-          value={impact?.totals?.issuesSupported || 0}
-          color="red"
-        />
-        <StatCard
-          icon={MessageCircle}
-          label="Comments Posted"
-          value={impact?.totals?.commentsPosted || 0}
-          color="green"
-        />
+      <div className="mb-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <StatCard icon={Eye}           label="Issues Viewed"    value={impact?.totals?.issuesViewed    || 0} />
+        <StatCard icon={Bookmark}      label="Issues Saved"     value={impact?.totals?.issuesSaved     || 0} />
+        <StatCard icon={Heart}         label="Issues Supported" value={impact?.totals?.issuesSupported || 0} />
+        <StatCard icon={MessageCircle} label="Comments Posted"  value={impact?.totals?.commentsPosted  || 0} />
       </div>
 
       {/* Streak */}
       {impact?.streak > 0 && (
-        <div className="mb-8 rounded-xl border border-orange-200 bg-gradient-to-br from-orange-50 to-orange-100 p-6">
+        <div
+          className="mb-8 rounded-[var(--radius-lg)] p-6"
+          style={{ background: 'var(--co-brand-bg)', border: '1px solid var(--co-brand-bg2)' }}
+        >
           <div className="flex items-center gap-4">
-            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-orange-600 text-white">
-              <Flame className="h-8 w-8" />
+            <div
+              className="flex h-14 w-14 items-center justify-center rounded-full"
+              style={{ background: 'var(--co-brand)' }}
+            >
+              <Flame className="h-7 w-7 text-white" />
             </div>
             <div>
-              <h3 className="text-2xl font-bold text-orange-900">
-                {impact.streak} Day Streak!
+              <h3 className="display text-2xl font-bold" style={{ color: 'var(--co-brand)' }}>
+                {impact.streak} Day Streak
               </h3>
-              <p className="text-orange-800">
-                You've been engaged {impact.streak} {impact.streak === 1 ? 'day' : 'days'} in a row
+              <p style={{ color: 'var(--co-text-2)' }}>
+                You&apos;ve been engaged {impact.streak} {impact.streak === 1 ? 'day' : 'days'} in a row
               </p>
             </div>
           </div>
         </div>
       )}
 
-      <div className="grid gap-8 lg:grid-cols-2">
+      <div className="grid gap-6 lg:grid-cols-2">
         {/* Category Distribution */}
-        <div className="rounded-xl border border-slate-200 bg-white p-6">
-          <h2 className="mb-4 text-xl font-bold text-slate-900">
-            Categories You're Engaged With
+        <div
+          className="rounded-[var(--radius-lg)] p-6"
+          style={{ background: 'var(--co-bg-2)', border: '1px solid var(--co-border)' }}
+        >
+          <h2 className="display mb-4" style={{ fontSize: 'var(--fs-lg)', color: 'var(--co-text)' }}>
+            Categories You&apos;re Engaged With
           </h2>
           <div className="space-y-3">
             {impact?.categoryDistribution?.map((cat: any) => (
               <div key={cat.category} className="flex items-center gap-3">
                 <CategoryBadge category={cat.category} size="sm" />
                 <div className="flex-1">
-                  <div className="h-2 overflow-hidden rounded-full bg-slate-200">
+                  <div className="progress-track">
                     <div
-                      className="h-full bg-orange-600"
+                      className="progress-fill"
                       style={{
                         width: `${(cat.count / impact.totals.actionsCompleted) * 100}%`,
                       }}
                     />
                   </div>
                 </div>
-                <span className="text-sm font-medium text-slate-700">{cat.count}</span>
+                <span className="text-sm font-medium" style={{ color: 'var(--co-text-2)' }}>
+                  {cat.count}
+                </span>
               </div>
             ))}
-
             {impact?.categoryDistribution?.length === 0 && (
-              <p className="text-center text-slate-600">
+              <p className="text-center" style={{ color: 'var(--co-text-3)' }}>
                 Start engaging with issues to see your distribution
               </p>
             )}
@@ -141,15 +129,22 @@ export default function ImpactPage() {
         </div>
 
         {/* Action Breakdown */}
-        <div className="rounded-xl border border-slate-200 bg-white p-6">
-          <h2 className="mb-4 text-xl font-bold text-slate-900">Action Breakdown</h2>
+        <div
+          className="rounded-[var(--radius-lg)] p-6"
+          style={{ background: 'var(--co-bg-2)', border: '1px solid var(--co-border)' }}
+        >
+          <h2 className="display mb-4" style={{ fontSize: 'var(--fs-lg)', color: 'var(--co-text)' }}>
+            Action Breakdown
+          </h2>
           <div className="space-y-3">
             {Object.entries(impact?.actionBreakdown || {}).map(([action, count]: any) => (
               <div key={action} className="flex items-center justify-between">
-                <span className="text-sm font-medium text-slate-700">
+                <span className="text-sm font-medium" style={{ color: 'var(--co-text-2)' }}>
                   {action.replace('_', ' ')}
                 </span>
-                <span className="text-lg font-bold text-slate-900">{count}</span>
+                <span className="text-lg font-bold" style={{ color: 'var(--co-text)' }}>
+                  {count}
+                </span>
               </div>
             ))}
           </div>
@@ -157,25 +152,38 @@ export default function ImpactPage() {
       </div>
 
       {/* Recent Activity */}
-      <div className="mt-8 rounded-xl border border-slate-200 bg-white p-6">
-        <h2 className="mb-6 text-xl font-bold text-slate-900">Recent Activity</h2>
+      <div
+        className="mt-6 rounded-[var(--radius-lg)] p-6"
+        style={{ background: 'var(--co-bg-2)', border: '1px solid var(--co-border)' }}
+      >
+        <h2 className="display mb-6" style={{ fontSize: 'var(--fs-lg)', color: 'var(--co-text)' }}>
+          Recent Activity
+        </h2>
         <div className="space-y-4">
           {impact?.recentActivity?.map((activity: any, i: number) => (
-            <div key={i} className="flex items-start gap-4 border-b border-slate-100 pb-4 last:border-0 last:pb-0">
-              <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-orange-100 text-orange-600">
+            <div
+              key={i}
+              className="flex items-start gap-4 pb-4 last:pb-0"
+              style={{ borderBottom: '1px solid var(--co-border)' }}
+            >
+              <div
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius)]"
+                style={{ background: 'var(--co-brand-bg)', color: 'var(--co-brand)' }}
+              >
                 {getActionIcon(activity.action)}
               </div>
-              <div className="flex-1">
-                <p className="font-medium text-slate-900">
+              <div className="flex-1 min-w-0">
+                <p className="font-medium" style={{ color: 'var(--co-text)' }}>
                   {getActionLabel(activity.action)}
                 </p>
                 <Link
                   href={`/issues/${activity.civicItem.slug}`}
-                  className="text-sm text-orange-600 hover:text-orange-700"
+                  className="truncate text-sm transition-colors hover:underline"
+                  style={{ color: 'var(--co-brand)' }}
                 >
                   {activity.civicItem.title}
                 </Link>
-                <p className="mt-1 text-xs text-slate-500">
+                <p className="mt-0.5 text-xs" style={{ color: 'var(--co-text-3)' }}>
                   {formatDistanceToNow(new Date(activity.timestamp))}
                 </p>
               </div>
@@ -183,16 +191,18 @@ export default function ImpactPage() {
           ))}
 
           {impact?.recentActivity?.length === 0 && (
-            <div className="rounded-lg bg-slate-50 p-12 text-center">
-              <Calendar className="mx-auto mb-3 h-12 w-12 text-slate-400" />
-              <p className="text-lg font-medium text-slate-600">No activity yet</p>
-              <p className="mt-1 text-sm text-slate-500">
+            <div
+              className="rounded-[var(--radius)] p-12 text-center"
+              style={{ background: 'var(--co-bg-3)' }}
+            >
+              <Calendar className="mx-auto mb-3 h-10 w-10" style={{ color: 'var(--co-text-3)' }} />
+              <p className="text-lg font-medium" style={{ color: 'var(--co-text-2)' }}>
+                No activity yet
+              </p>
+              <p className="mt-1 text-sm" style={{ color: 'var(--co-text-3)' }}>
                 Start engaging with issues to track your impact
               </p>
-              <Link
-                href="/feed"
-                className="mt-4 inline-block rounded-lg bg-orange-600 px-4 py-2 text-sm font-medium text-white hover:bg-orange-700"
-              >
+              <Link href="/feed" className="btn btn-primary mt-5 text-sm">
                 Explore Issues
               </Link>
             </div>
@@ -203,31 +213,20 @@ export default function ImpactPage() {
   )
 }
 
-function StatCard({
-  icon: Icon,
-  label,
-  value,
-  color,
-}: {
-  icon: any
-  label: string
-  value: number
-  color: string
-}) {
-  const colorClasses = {
-    blue: 'bg-blue-100 text-blue-600',
-    orange: 'bg-orange-100 text-orange-600',
-    red: 'bg-red-100 text-red-600',
-    green: 'bg-green-100 text-green-600',
-  }[color]
-
+function StatCard({ icon: Icon, label, value }: { icon: any; label: string; value: number }) {
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-6">
-      <div className={`mb-3 inline-flex rounded-lg p-3 ${colorClasses}`}>
-        <Icon className="h-6 w-6" />
+    <div
+      className="rounded-[var(--radius-lg)] p-5"
+      style={{ background: 'var(--co-bg-2)', border: '1px solid var(--co-border)' }}
+    >
+      <div
+        className="mb-3 inline-flex rounded-[var(--radius)] p-2.5"
+        style={{ background: 'var(--co-brand-bg)' }}
+      >
+        <Icon className="h-5 w-5" style={{ color: 'var(--co-brand)' }} />
       </div>
-      <div className="text-3xl font-bold text-slate-900">{value}</div>
-      <div className="text-sm text-slate-600">{label}</div>
+      <div className="display text-3xl" style={{ color: 'var(--co-text)' }}>{value}</div>
+      <div className="text-sm" style={{ color: 'var(--co-text-3)' }}>{label}</div>
     </div>
   )
 }
@@ -238,10 +237,9 @@ function getActionIcon(action: string) {
     SAVE: Bookmark,
     SUPPORT: Heart,
     COMMENT: MessageCircle,
-    SHARE: '↗',
   }
   const Icon = icons[action]
-  return Icon ? typeof Icon === 'string' ? Icon : <Icon className="h-5 w-5" /> : '•'
+  return Icon ? <Icon className="h-4 w-4" /> : <TrendingUp className="h-4 w-4" />
 }
 
 function getActionLabel(action: string) {
@@ -261,21 +259,17 @@ function getActionLabel(action: string) {
 
 function formatDistanceToNow(date: Date) {
   const seconds = Math.floor((Date.now() - date.getTime()) / 1000)
-  const intervals = {
-    year: 31536000,
-    month: 2592000,
-    week: 604800,
-    day: 86400,
-    hour: 3600,
-    minute: 60,
+  const intervals: [string, number][] = [
+    ['year', 31536000],
+    ['month', 2592000],
+    ['week', 604800],
+    ['day', 86400],
+    ['hour', 3600],
+    ['minute', 60],
+  ]
+  for (const [unit, secs] of intervals) {
+    const n = Math.floor(seconds / secs)
+    if (n >= 1) return `${n} ${unit}${n > 1 ? 's' : ''} ago`
   }
-
-  for (const [unit, secondsInUnit] of Object.entries(intervals)) {
-    const interval = Math.floor(seconds / secondsInUnit)
-    if (interval >= 1) {
-      return `${interval} ${unit}${interval > 1 ? 's' : ''} ago`
-    }
-  }
-
   return 'Just now'
 }

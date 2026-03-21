@@ -260,6 +260,17 @@
     box-shadow: 0 0 0 3px color-mix(in oklch, var(--co-brand) 15%, transparent);
   }
 
+  .animate-slide-up {
+    animation: slide-up 0.25s var(--ease-out-expo) both;
+  }
+
+  /* Card shadow */
+  .shadow-card {
+    box-shadow:
+      0 1px 3px color-mix(in oklch, var(--co-text) 6%, transparent),
+      0 4px 16px color-mix(in oklch, var(--co-text) 5%, transparent);
+  }
+
   /* Rule divider */
   .rule {
     height: 1px;
@@ -362,6 +373,11 @@
 @keyframes slide-up {
   from { opacity: 0; transform: translateY(8px); }
   to   { opacity: 1; transform: none; }
+}
+
+@keyframes bounce-dot {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-4px); }
 }
 
 /* ── Tailwind-compatible map for CSS vars ── */

@@ -13,8 +13,8 @@ import Anthropic from '@anthropic-ai/sdk'
 const prisma = new PrismaClient()
 const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY })
 
-const TINYFISH_API_KEY = 'sk-tinyfish-B853mJvxBivf-rXUdklQL5Rm0TcOFH56'
-const TINYFISH_URL    = 'https://agent.tinyfish.ai/v1/automation/run-sse'
+const TINYFISH_API_KEY = process.env.TINYFISH_API_KEY ?? ''
+const TINYFISH_URL    = process.env.TINYFISH_URL ?? 'https://agent.tinyfish.ai/v1/automation/run-sse'
 const TIMEOUT         = 120_000 // 2 min per scrape
 
 // ============================================================================

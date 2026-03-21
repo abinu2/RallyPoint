@@ -53,6 +53,10 @@ const envSchema = z.object({
     .optional()
     .default(30),
 
+  // Tinyfish (web scraping for civic document ingestion)
+  TINYFISH_API_KEY: z.string().optional(),
+  TINYFISH_URL: z.string().url().optional().default('https://agent.tinyfish.ai/v1/automation/run-sse'),
+
   // Geocoding API (optional, for production upgrade)
   GOOGLE_MAPS_API_KEY: z.string().optional(),
   NOMINATIM_API_URL: z.string().url().optional(),

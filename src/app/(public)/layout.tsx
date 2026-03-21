@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { Footer } from '@/components/layout/Footer'
 import { UserButton } from '@clerk/nextjs'
 import { auth } from '@clerk/nextjs/server'
+import { PublicMobileMenu } from '@/components/layout/PublicMobileMenu'
 
 export default async function PublicLayout({
   children,
@@ -30,15 +31,11 @@ export default async function PublicLayout({
               className="flex h-8 w-8 items-center justify-center rounded-xl transition-transform duration-200 group-hover:scale-[1.06]"
               style={{ background: 'var(--co-brand)' }}
             >
-              {/* Lightning bolt */}
               <svg className="h-4 w-4 text-white" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
                 <path d="M8.5 1 4 9h4.5L7 15l6-8H8.5L10 1z" />
               </svg>
             </div>
-            <span
-              className="text-[15px] font-bold tracking-tight"
-              style={{ color: 'var(--co-text)' }}
-            >
+            <span className="text-[15px] font-bold tracking-tight" style={{ color: 'var(--co-text)' }}>
               RallyPoint
             </span>
           </Link>
@@ -59,7 +56,7 @@ export default async function PublicLayout({
             ))}
           </nav>
 
-          {/* Auth */}
+          {/* Auth + mobile menu */}
           <div className="flex items-center gap-2">
             {userId ? (
               <>
@@ -79,6 +76,8 @@ export default async function PublicLayout({
                 <Link href="/sign-up" className="btn btn-primary text-sm">
                   Get Started
                 </Link>
+                {/* Mobile hamburger — only shown when not signed in on small screens */}
+                <PublicMobileMenu />
               </>
             )}
           </div>

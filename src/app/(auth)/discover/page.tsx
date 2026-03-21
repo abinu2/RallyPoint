@@ -71,17 +71,20 @@ export default function DiscoverPage() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8">
+    <div className="min-h-screen">
       {/* Page header */}
-      <div className="mb-6">
-        <h1 className="display mb-1">Discover Issues</h1>
+      <div className="mb-6 px-4 pt-8 md:px-6">
+        <h1 className="display mb-1" style={{ fontSize: 'var(--fs-xl)', color: 'var(--co-text)' }}>
+          Discover Issues
+        </h1>
         <p style={{ color: 'var(--co-text-3)' }}>
           Explore civic issues across Tempe, Phoenix, and Maricopa County
         </p>
       </div>
 
-      {/* Search + view toggle */}
-      <div className="mb-5 flex items-center gap-3">
+      <div className="px-4 md:px-6">
+        {/* Search + view toggle */}
+        <div className="mb-5 flex items-center gap-3">
         <form onSubmit={handleSearch} className="relative flex-1">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2" style={{ color: 'var(--co-text-3)' }} />
           <input
@@ -194,6 +197,7 @@ export default function DiscoverPage() {
           )}
         </>
       )}
+      </div>
     </div>
   )
 }
