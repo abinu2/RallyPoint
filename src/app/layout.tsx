@@ -13,7 +13,12 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <ClerkProvider>
+    <ClerkProvider
+      signInUrl="/sign-in"
+      signUpUrl="/sign-up"
+      afterSignInUrl="/feed"
+      afterSignUpUrl="/onboarding"
+    >
       <html lang="en">
         <body>
           {children}
