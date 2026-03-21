@@ -46,8 +46,8 @@ export default async function PublicLayout({
           {/* Desktop nav */}
           <nav className="hidden items-center gap-1 md:flex">
             {[
-              { href: '/discover', label: 'Explore' },
-              { href: '/about',    label: 'How It Works' },
+              { href: '/about',     label: 'How It Works' },
+              { href: '/community', label: 'Community' },
             ].map((item) => (
               <Link
                 key={item.href}
