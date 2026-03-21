@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
@@ -110,8 +111,13 @@ export function AppShell({ user, children }: AppShellProps) {
               style={{ background: 'var(--co-brand)' }}
             >
               {user.avatarUrl ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={user.avatarUrl} alt={user.displayName} className="h-full w-full object-cover" />
+                <Image
+                  src={user.avatarUrl}
+                  alt={user.displayName}
+                  fill
+                  sizes="32px"
+                  className="object-cover"
+                />
               ) : (
                 user.displayName[0]?.toUpperCase()
               )}
@@ -247,10 +253,14 @@ export function AppShell({ user, children }: AppShellProps) {
       {/* ── Mobile Sidebar ── */}
       <aside
         className={cn(
-          'fixed inset-y-0 left-0 z-50 w-64 transform transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] lg:hidden',
+          'fixed inset-y-0 left-0 z-50 w-64 transform transition-transform duration-300 lg:hidden',
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         )}
-        style={{ background: 'var(--co-bg)', borderRight: '1px solid var(--co-border)' }}
+        style={{
+          background: 'var(--co-bg)',
+          borderRight: '1px solid var(--co-border)',
+          transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
+        }}
       >
         <div className="flex h-full flex-col">
           <div

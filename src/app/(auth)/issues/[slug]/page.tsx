@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { useEffect, useState } from 'react'
 import { useParams } from 'next/navigation'
 import Link from 'next/link'
@@ -281,10 +282,12 @@ export default function IssueDetailPage() {
                   <div className="mb-3 flex items-center gap-3">
                     <div className="h-8 w-8 overflow-hidden rounded-full bg-slate-200">
                       {update.author.avatarUrl ? (
-                        <img
+                        <Image
                           src={update.author.avatarUrl}
                           alt={update.author.displayName}
-                          className="h-full w-full object-cover"
+                          fill
+                          sizes="32px"
+                          className="object-cover"
                         />
                       ) : (
                         <div className="flex h-full w-full items-center justify-center text-sm font-medium text-slate-600">

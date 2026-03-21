@@ -1,6 +1,7 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import Image from 'next/image'
+import { useCallback, useEffect, useState } from 'react'
 import Link from 'next/link'
 import { Shield, Check, X, Eye, EyeOff, Trash2 } from 'lucide-react'
 
@@ -11,7 +12,7 @@ export default function ModerationPage() {
   const [page, setPage] = useState(1)
   const [totalCount, setTotalCount] = useState(0)
 
-  const fetchQueue = async (pageNum: number = 1) => {
+  const fetchQueue = useCallback(async (pageNum: number = 1) => {
     setIsLoading(true)
 
     try {
@@ -29,12 +30,12 @@ export default function ModerationPage() {
     } finally {
       setIsLoading(false)
     }
-  }
+  }, [statusFilter])
 
   useEffect(() => {
     setPage(1)
     fetchQueue(1)
-  }, [statusFilter])
+  }, [fetchQueue])
 
   const handleReview = async (
     flagId: string,
@@ -149,10 +150,12 @@ export default function ModerationPage() {
                 <div className="mb-2 flex items-center gap-3">
                   <div className="h-8 w-8 overflow-hidden rounded-full bg-slate-200">
                     {item.comment.author.avatarUrl ? (
-                      <img
+                      <Image
                         src={item.comment.author.avatarUrl}
                         alt={item.comment.author.displayName}
-                        className="h-full w-full object-cover"
+                        fill
+                        sizes="32px"
+                        className="object-cover"
                       />
                     ) : (
                       <div className="flex h-full w-full items-center justify-center text-sm font-medium text-slate-600">

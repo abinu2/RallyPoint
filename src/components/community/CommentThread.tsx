@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { useState } from 'react'
 import { ThreadType, CommentStatus, UserRole } from '@prisma/client'
 import { formatDistanceToNow } from 'date-fns'
@@ -182,10 +183,12 @@ function CommentCard({
           {/* Avatar */}
           <div className="h-8 w-8 overflow-hidden rounded-full bg-slate-200">
             {author.avatarUrl ? (
-              <img
+              <Image
                 src={author.avatarUrl}
                 alt={author.displayName}
-                className="h-full w-full object-cover"
+                fill
+                sizes="32px"
+                className="object-cover"
               />
             ) : (
               <div className="flex h-full w-full items-center justify-center text-sm font-medium text-slate-600">
