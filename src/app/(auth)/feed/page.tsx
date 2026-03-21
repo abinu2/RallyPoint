@@ -99,7 +99,6 @@ export default function FeedPage() {
       }
     } catch (error) {
       console.error('Engagement failed:', error)
-      throw error
     }
   }
 

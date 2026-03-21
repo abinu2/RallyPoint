@@ -1,7 +1,6 @@
 import { auth, currentUser } from '@clerk/nextjs/server'
+import { prisma } from '@/lib/db/prisma'
 import { redirect } from 'next/navigation'
-import { getClerkUserProfile } from '@/lib/auth/clerk-user'
-import { syncUserRecord } from '@/lib/auth/user-sync'
 
 export type UserRole = 'USER' | 'ORGANIZER' | 'MODERATOR' | 'ADMIN'
 
@@ -22,16 +21,49 @@ export async function getCurrentUser() {
     return null
   }
 
-  const user = await syncUserRecord(getClerkUserProfile(clerkUser))
+  // Use atomic upsert to avoid race conditions on concurrent first-login requests
+  const user = await prisma.user.upsert({
+    where: { clerkId: userId },
+    update: {
+      email: clerkUser.emailAddresses[0]?.emailAddress || '',
+      displayName: clerkUser.firstName && clerkUser.lastName
+        ? `${clerkUser.firstName} ${clerkUser.lastName}`
+        : clerkUser.username || 'User',
+      avatarUrl: clerkUser.imageUrl,
+    },
+    create: {
+      clerkId: userId,
+      email: clerkUser.emailAddresses[0]?.emailAddress || '',
+      displayName: clerkUser.firstName && clerkUser.lastName
+        ? `${clerkUser.firstName} ${clerkUser.lastName}`
+        : clerkUser.username || 'User',
+      avatarUrl: clerkUser.imageUrl,
+      role: 'USER',
+      onboardingCompleted: false,
+    },
+  })
 
   return user
 }
 
 /**
- * Requires authentication - redirects to sign-in if not authenticated
- * Throws error if user not found in database
+ * Requires authentication - redirects to sign-in if not authenticated.
+ * For API routes, throws an error instead of redirecting.
  */
 export async function requireAuth() {
+  const user = await getCurrentUser()
+
+  if (!user) {
+    throw new Error('Unauthorized')
+  }
+
+  return user
+}
+
+/**
+ * Requires authentication from a page/layout - redirects to sign-in if not authenticated
+ */
+export async function requireAuthPage() {
   const user = await getCurrentUser()
 
   if (!user) {

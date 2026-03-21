@@ -12,8 +12,10 @@ export default async function AuthLayout({
   try {
     user = await getCurrentUser()
   } catch (error) {
-    // Avoid retry loops on rate limiting or DB errors
-    redirect('/sign-in')
+    // DB or other server error — re-throw so Next.js shows the error boundary
+    // Do NOT redirect to /sign-in here: that creates an infinite loop when the
+    // user is authenticated with Clerk but the DB is temporarily unavailable.
+    throw error
   }
 
   if (!user) {

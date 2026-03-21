@@ -13,38 +13,15 @@ export async function syncUserRecord({
   displayName,
   avatarUrl,
 }: SyncUserInput) {
-  const existingByClerkId = await prisma.user.findUnique({
+  // Atomic upsert prevents race conditions on concurrent first-login requests
+  return prisma.user.upsert({
     where: { clerkId },
-  })
-
-  if (existingByClerkId) {
-    return prisma.user.update({
-      where: { clerkId },
-      data: {
-        email,
-        displayName,
-        avatarUrl,
-      },
-    })
-  }
-
-  const existingByEmail = await prisma.user.findUnique({
-    where: { email },
-  })
-
-  if (existingByEmail) {
-    return prisma.user.update({
-      where: { email },
-      data: {
-        clerkId,
-        displayName,
-        avatarUrl,
-      },
-    })
-  }
-
-  return prisma.user.create({
-    data: {
+    update: {
+      email,
+      displayName,
+      avatarUrl,
+    },
+    create: {
       clerkId,
       email,
       displayName,
