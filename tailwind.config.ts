@@ -10,7 +10,6 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Design-token colors — map Tailwind utilities to CSS custom properties
         co: {
           bg:       'var(--co-bg)',
           'bg-2':   'var(--co-bg-2)',
