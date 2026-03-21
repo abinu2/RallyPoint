@@ -62,13 +62,9 @@ export function QuickActions({
   const handleShare = async () => {
     const url = `${window.location.origin}/issues/${civicItemSlug}`
     if (navigator.share) {
-      try {
-        await navigator.share({ title: 'Check out this civic issue', url })
-      } catch { /* cancelled */ }
+      try { await navigator.share({ title: 'Check out this civic issue', url }) } catch { /* cancelled */ }
     } else {
-      try {
-        await navigator.clipboard.writeText(url)
-      } catch { /* failed */ }
+      try { await navigator.clipboard.writeText(url) } catch { /* failed */ }
     }
   }
 
@@ -79,12 +75,13 @@ export function QuickActions({
         onClick={() => handleAction('SAVE')}
         disabled={!!isLoading}
         className={cn(
-          'inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all duration-200 active:scale-95',
-          hasSaved
-            ? 'bg-orange-500/15 text-orange-400 hover:bg-orange-500/20'
-            : 'bg-white/[0.04] text-zinc-500 hover:bg-white/[0.08] hover:text-zinc-300',
+          'inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] px-2.5 py-1.5 text-xs font-medium transition-all duration-200 active:scale-95',
           isLoading === 'SAVE' && 'opacity-50'
         )}
+        style={hasSaved
+          ? { background: 'var(--co-brand-bg)', color: 'var(--co-brand)' }
+          : { background: 'var(--co-bg-3)', color: 'var(--co-text-3)' }
+        }
       >
         <Bookmark className={cn('h-3.5 w-3.5', hasSaved && 'fill-current')} />
         <span className="hidden sm:inline">{hasSaved ? 'Saved' : 'Save'}</span>
@@ -93,7 +90,8 @@ export function QuickActions({
       {/* Share */}
       <button
         onClick={handleShare}
-        className="inline-flex items-center gap-1.5 rounded-lg bg-white/[0.04] px-2.5 py-1.5 text-xs font-medium text-zinc-500 transition-all duration-200 hover:bg-white/[0.08] hover:text-zinc-300 active:scale-95"
+        className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] px-2.5 py-1.5 text-xs font-medium transition-all duration-200 active:scale-95"
+        style={{ background: 'var(--co-bg-3)', color: 'var(--co-text-3)' }}
       >
         <Share2 className="h-3.5 w-3.5" />
         <span className="hidden sm:inline">Share</span>
@@ -104,12 +102,13 @@ export function QuickActions({
         onClick={() => handleAction(hasSupported ? 'UNSUPPORT' : 'SUPPORT')}
         disabled={!!isLoading}
         className={cn(
-          'inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all duration-200 active:scale-95',
-          hasSupported
-            ? 'bg-orange-500 text-white hover:bg-orange-400 shadow-[0_0_12px_rgba(249,115,22,0.3)]'
-            : 'bg-orange-500/10 text-orange-400 hover:bg-orange-500/20',
+          'inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] px-2.5 py-1.5 text-xs font-medium transition-all duration-200 active:scale-95',
           isLoading === 'SUPPORT' && 'opacity-50'
         )}
+        style={hasSupported
+          ? { background: 'var(--co-brand)', color: '#fff' }
+          : { background: 'var(--co-brand-bg)', color: 'var(--co-brand)' }
+        }
       >
         <Heart className={cn('h-3.5 w-3.5', hasSupported && 'fill-current')} />
         <span className="font-semibold">{optimisticSupport.toLocaleString()}</span>

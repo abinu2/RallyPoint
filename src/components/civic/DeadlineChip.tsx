@@ -15,11 +15,11 @@ export function DeadlineChip({ deadline, className, showIcon = true }: DeadlineC
   const formatted = formatDeadline(deadline)
 
   const styles = {
-    critical: 'bg-red-500/10 border-red-500/25 text-red-400',
-    high: 'bg-orange-500/10 border-orange-500/25 text-orange-400',
-    medium: 'bg-yellow-500/10 border-yellow-500/25 text-yellow-400',
-    low: 'bg-zinc-800/60 border-white/[0.06] text-zinc-400',
-    ended: 'bg-zinc-800/40 border-white/[0.04] text-zinc-600',
+    critical: 'bg-red-50 border-red-200 text-red-700',
+    high:     'bg-orange-50 border-orange-200 text-orange-700',
+    medium:   'bg-yellow-50 border-yellow-200 text-yellow-700',
+    low:      'bg-stone-50 border-stone-200 text-stone-500',
+    ended:    'bg-stone-50 border-stone-200 text-stone-400',
   }
 
   const icons = {

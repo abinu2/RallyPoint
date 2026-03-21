@@ -24,29 +24,36 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        'flex flex-col items-center justify-center rounded-2xl border border-white/[0.06] bg-zinc-900/50 p-16 text-center',
+        'flex flex-col items-center justify-center rounded-[var(--radius-lg)] border border-co-border bg-co-bg-2 p-16 text-center',
         className
       )}
     >
       {Icon && (
-        <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl border border-white/[0.08] bg-white/[0.04]">
-          <Icon className="h-7 w-7 text-zinc-600" />
+        <div
+          className="mb-5 flex h-12 w-12 items-center justify-center rounded-[var(--radius)]"
+          style={{ background: 'var(--co-bg-3)', border: '1px solid var(--co-border)' }}
+        >
+          <Icon className="h-6 w-6 text-co-text-3" />
         </div>
       )}
 
-      <h3 className="mb-2 text-base font-semibold text-zinc-200">{title}</h3>
+      <h3
+        className="mb-2 text-base font-semibold text-co-text"
+      >
+        {title}
+      </h3>
 
       {description && (
-        <p className="mb-7 max-w-sm text-sm leading-relaxed text-zinc-500">{description}</p>
+        <p className="mb-7 max-w-sm text-sm leading-relaxed text-co-text-3">{description}</p>
       )}
 
       {action && (
         action.href ? (
-          <Link href={action.href} className="btn-primary">
+          <Link href={action.href} className="btn btn-primary">
             {action.label}
           </Link>
         ) : (
-          <button onClick={action.onClick} className="btn-primary">
+          <button onClick={action.onClick} className="btn btn-primary">
             {action.label}
           </button>
         )

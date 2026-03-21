@@ -46,30 +46,32 @@ export function CivicItemCard({ item, onEngage, className }: CivicItemCardProps)
   return (
     <article
       className={cn(
-        'group relative flex flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-zinc-900',
-        'transition-all duration-300 hover:-translate-y-0.5 hover:border-white/[0.14] hover:shadow-[0_16px_48px_rgba(0,0,0,0.5)]',
+        'group relative flex flex-col overflow-hidden rounded-[var(--radius-lg)]',
+        'border border-co-border bg-co-bg transition-all duration-300',
+        'hover:-translate-y-0.5 hover:border-co-border-2 hover:shadow-card-hover',
         className
       )}
     >
-      {/* Top accent line */}
-      {item.status === 'ACTIVE' && (
-        <div className="h-[2px] w-full bg-gradient-to-r from-orange-500/60 via-orange-400/40 to-transparent" />
-      )}
-
       <div className="flex flex-1 flex-col p-5">
         {/* Meta row */}
         <div className="mb-3.5 flex flex-wrap items-center gap-1.5">
           {primaryCategory && <CategoryBadge category={primaryCategory} size="sm" />}
 
-          <span className="rounded-full border border-white/[0.06] bg-white/[0.04] px-2.5 py-0.5 text-xs font-medium text-zinc-500">
+          <span
+            className="rounded-full px-2.5 py-0.5 text-xs font-medium"
+            style={{ background: 'var(--co-bg-3)', color: 'var(--co-text-3)', border: '1px solid var(--co-border)' }}
+          >
             {jurisdiction}
           </span>
-          <span className="rounded-full border border-white/[0.06] bg-white/[0.04] px-2.5 py-0.5 text-xs font-medium text-zinc-500">
+          <span
+            className="rounded-full px-2.5 py-0.5 text-xs font-medium"
+            style={{ background: 'var(--co-bg-3)', color: 'var(--co-text-3)', border: '1px solid var(--co-border)' }}
+          >
             {item.type.replace(/_/g, ' ')}
           </span>
 
           {item.status === 'ACTIVE' && (
-            <div className="ml-auto flex items-center gap-1 text-xs font-medium text-emerald-400">
+            <div className="ml-auto flex items-center gap-1 text-xs font-medium" style={{ color: 'var(--co-success)' }}>
               <BadgeCheck className="h-3.5 w-3.5" />
               Verified
             </div>
@@ -78,13 +80,15 @@ export function CivicItemCard({ item, onEngage, className }: CivicItemCardProps)
 
         {/* Title */}
         <Link href={`/issues/${item.slug}`} className="group/title mb-2 block">
-          <h3 className="line-clamp-2 text-[15px] font-bold leading-snug text-zinc-100 transition-colors duration-200 group-hover/title:text-orange-400">
+          <h3
+            className="line-clamp-2 text-[15px] font-semibold leading-snug transition-colors duration-200 text-co-text group-hover/title:text-co-brand"
+          >
             {item.title}
           </h3>
         </Link>
 
         {/* Summary */}
-        <p className="mb-4 line-clamp-3 flex-1 text-[13px] leading-relaxed text-zinc-500">
+        <p className="mb-4 line-clamp-3 flex-1 text-[13px] leading-relaxed text-co-text-3">
           {truncate(item.summary, 180)}
         </p>
 
@@ -107,7 +111,9 @@ export function CivicItemCard({ item, onEngage, className }: CivicItemCardProps)
         )}
 
         {/* Bottom actions */}
-        <div className="flex items-center justify-between border-t border-white/[0.06] pt-4">
+        <div
+          className="flex items-center justify-between border-t pt-4 border-co-border"
+        >
           <QuickActions
             civicItemId={item.id}
             civicItemSlug={item.slug}
@@ -119,7 +125,7 @@ export function CivicItemCard({ item, onEngage, className }: CivicItemCardProps)
           {item.commentCount !== undefined && item.commentCount > 0 && (
             <Link
               href={`/issues/${item.slug}#comments`}
-              className="flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs text-zinc-600 transition-colors hover:text-zinc-300"
+              className="flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs text-co-text-3 transition-colors hover:text-co-text"
             >
               <MessageCircle className="h-3.5 w-3.5" />
               <span>{item.commentCount}</span>
@@ -130,7 +136,14 @@ export function CivicItemCard({ item, onEngage, className }: CivicItemCardProps)
 
       {/* Online signature badge */}
       {item.allowsOnlineSignature && (
-        <div className="absolute right-3 top-5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[10px] font-medium text-emerald-400">
+        <div
+          className="absolute right-3 top-4 rounded-full px-2.5 py-1 text-[10px] font-medium"
+          style={{
+            background: 'var(--co-brand-bg)',
+            border: '1px solid var(--co-brand-bg2)',
+            color: 'var(--co-brand)',
+          }}
+        >
           Sign online
         </div>
       )}
@@ -143,8 +156,9 @@ export function CivicItemCard({ item, onEngage, className }: CivicItemCardProps)
  */
 export function CivicItemCardSkeleton() {
   return (
-    <div className="overflow-hidden rounded-2xl border border-white/[0.06] bg-zinc-900">
-      <div className="h-[2px] w-full bg-gradient-to-r from-zinc-800 to-transparent" />
+    <div
+      className="overflow-hidden rounded-[var(--radius-lg)] border border-co-border bg-co-bg"
+    >
       <div className="p-5">
         {/* Meta */}
         <div className="mb-3.5 flex items-center gap-2">
@@ -162,7 +176,7 @@ export function CivicItemCardSkeleton() {
         {/* Progress */}
         <div className="mb-4 skeleton h-1.5 w-full rounded-full" />
         {/* Actions */}
-        <div className="flex gap-2 border-t border-white/[0.04] pt-4">
+        <div className="flex gap-2 border-t border-co-border pt-4">
           <div className="skeleton h-7 w-16 rounded-lg" />
           <div className="skeleton h-7 w-16 rounded-lg" />
           <div className="skeleton h-7 w-20 rounded-lg" />

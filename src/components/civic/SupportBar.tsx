@@ -21,8 +21,8 @@ export function SupportBar({
 }: SupportBarProps) {
   if (!targetSupport) {
     return (
-      <div className={cn('text-xs text-zinc-500', className)}>
-        <span className="font-semibold text-zinc-300">{currentSupport.toLocaleString()}</span>{' '}
+      <div className={cn('text-xs text-co-text-3', className)}>
+        <span className="font-semibold text-co-text">{currentSupport.toLocaleString()}</span>{' '}
         supporters
       </div>
     )
@@ -33,7 +33,6 @@ export function SupportBar({
 
   return (
     <div className={cn('space-y-2', className)}>
-      {/* Track */}
       <div className="progress-track">
         <div
           className={cn(
@@ -45,25 +44,24 @@ export function SupportBar({
         />
       </div>
 
-      {/* Text */}
       {showText && (
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1.5">
             {isComplete ? (
-              <span className="flex items-center gap-1 text-xs font-medium text-emerald-400">
+              <span className="flex items-center gap-1 text-xs font-medium" style={{ color: 'var(--co-success)' }}>
                 <CheckCircle2 className="h-3.5 w-3.5" />
                 Goal reached!
               </span>
             ) : (
-              <span className="text-xs text-zinc-500">
+              <span className="text-xs text-co-text-3">
                 {formatSupport(currentSupport, targetSupport)}
               </span>
             )}
           </div>
-          <span className={cn(
-            'text-xs font-semibold',
-            isComplete ? 'text-emerald-400' : 'text-orange-400'
-          )}>
+          <span
+            className="text-xs font-semibold"
+            style={{ color: isComplete ? 'var(--co-success)' : 'var(--co-brand)' }}
+          >
             {percentage.toFixed(0)}%
           </span>
         </div>

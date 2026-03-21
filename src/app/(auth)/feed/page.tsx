@@ -5,31 +5,32 @@ import { useSearchParams, useRouter } from 'next/navigation'
 import { CivicItemCard, CivicItemCardSkeleton } from '@/components/civic/CivicItemCard'
 import { Category, CivicItemType, EngagementAction } from '@prisma/client'
 import { CIVIC_CATEGORIES } from '@/constants/categories'
-import { SlidersHorizontal, Sparkles, TrendingUp, Clock, Star, ArrowUpDown } from 'lucide-react'
+import { SlidersHorizontal, Sparkles, TrendingUp, Clock, Star, ArrowUpDown, X } from 'lucide-react'
 import { cn } from '@/lib/utils/cn'
 
 const SORT_OPTIONS = [
-  { value: 'deadline', label: 'Deadline', icon: Clock },
-  { value: 'newest', label: 'Newest', icon: Sparkles },
-  { value: 'trending', label: 'Trending', icon: TrendingUp },
-  { value: 'support', label: 'Top Supported', icon: Star },
+  { value: 'deadline', label: 'Deadline',     icon: Clock },
+  { value: 'newest',   label: 'Newest',       icon: Sparkles },
+  { value: 'trending', label: 'Trending',     icon: TrendingUp },
+  { value: 'support',  label: 'Top Supported', icon: Star },
 ]
 
 const TYPE_OPTIONS = [
-  { value: '', label: 'All Types' },
-  { value: 'PETITION', label: 'Petition' },
+  { value: '',                label: 'All Types' },
+  { value: 'PETITION',        label: 'Petition' },
   { value: 'BALLOT_INITIATIVE', label: 'Ballot Initiative' },
-  { value: 'STATE_BILL', label: 'State Bill' },
-  { value: 'CITY_POLICY', label: 'City Policy' },
-  { value: 'ORDINANCE', label: 'Ordinance' },
-  { value: 'PUBLIC_HEARING', label: 'Public Hearing' },
-  { value: 'SCHOOL_BOARD', label: 'School Board' },
+  { value: 'STATE_BILL',      label: 'State Bill' },
+  { value: 'CITY_POLICY',     label: 'City Policy' },
+  { value: 'ORDINANCE',       label: 'Ordinance' },
+  { value: 'PUBLIC_HEARING',  label: 'Public Hearing' },
+  { value: 'SCHOOL_BOARD',    label: 'School Board' },
 ]
 
 export default function FeedPage() {
   const searchParams = useSearchParams()
   const router = useRouter()
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const [items, setItems] = useState<any[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [page, setPage] = useState(1)
@@ -69,6 +70,7 @@ export default function FeedPage() {
   useEffect(() => {
     setPage(1)
     fetchItems(1)
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [category, type, sort])
 
   const handleLoadMore = () => {
@@ -113,49 +115,59 @@ export default function FeedPage() {
 
   return (
     <div className="min-h-screen">
-      {/* Page header */}
-      <div className="border-b border-white/[0.06] bg-zinc-950/80 backdrop-blur-xl">
-        <div className="mx-auto max-w-6xl px-4 py-6 md:px-6">
-          <div className="flex items-start justify-between gap-4">
+      {/* ── Page header ── */}
+      <div
+        className="border-b border-co-border"
+        style={{ background: 'color-mix(in oklch, var(--co-bg) 95%, transparent)', backdropFilter: 'blur(12px)' }}
+      >
+        <div className="mx-auto max-w-6xl px-4 py-5 md:px-6">
+          <div className="flex items-center justify-between gap-4">
             <div>
-              <h1 className="text-2xl font-bold tracking-tight text-white">Your Feed</h1>
+              <h1
+                className="display"
+                style={{ fontSize: 'var(--fs-xl)', color: 'var(--co-text)' }}
+              >
+                Your Feed
+              </h1>
               {!isLoading && (
-                <p className="mt-0.5 text-sm text-zinc-500">
+                <p className="mt-0.5 text-sm text-co-text-3">
                   {totalCount} {totalCount === 1 ? 'issue' : 'issues'}
                   {category && ` · ${CIVIC_CATEGORIES.find((c) => c.value === category)?.label}`}
                 </p>
               )}
             </div>
+
             <button
               onClick={() => setShowFilters(!showFilters)}
               className={cn(
-                'flex items-center gap-2 rounded-xl border px-3.5 py-2 text-sm font-medium transition-all duration-200',
-                showFilters || activeFiltersCount > 0
-                  ? 'border-orange-500/40 bg-orange-500/10 text-orange-400'
-                  : 'border-white/[0.08] bg-white/[0.04] text-zinc-400 hover:border-white/[0.14] hover:text-zinc-200'
+                'flex items-center gap-2 rounded-[var(--radius)] border px-3.5 py-2 text-sm font-medium transition-all duration-200',
               )}
+              style={showFilters || activeFiltersCount > 0
+                ? { background: 'var(--co-brand-bg)', borderColor: 'var(--co-brand-bg2)', color: 'var(--co-brand)' }
+                : { background: 'var(--co-bg-3)', borderColor: 'var(--co-border)', color: 'var(--co-text-2)' }
+              }
             >
               <SlidersHorizontal className="h-4 w-4" />
               Filters
               {activeFiltersCount > 0 && (
-                <span className="flex h-4 w-4 items-center justify-center rounded-full bg-orange-500 text-[10px] font-bold text-white">
+                <span
+                  className="flex h-4 w-4 items-center justify-center rounded-full text-[10px] font-bold text-white"
+                  style={{ background: 'var(--co-brand)' }}
+                >
                   {activeFiltersCount}
                 </span>
               )}
             </button>
           </div>
 
-          {/* Sort pills - always visible */}
-          <div className="mt-4 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-            <ArrowUpDown className="h-3.5 w-3.5 shrink-0 text-zinc-600" />
+          {/* Sort pills */}
+          <div className="mt-4 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+            <ArrowUpDown className="h-3.5 w-3.5 shrink-0 text-co-text-3" />
             {SORT_OPTIONS.map(({ value, label, icon: Icon }) => (
               <button
                 key={value}
                 onClick={() => updateFilter('sort', value)}
-                className={cn(
-                  'chip shrink-0',
-                  sort === value && 'chip-active'
-                )}
+                className={cn('pill shrink-0', sort === value && 'pill-active')}
               >
                 <Icon className="h-3 w-3" />
                 {label}
@@ -163,16 +175,19 @@ export default function FeedPage() {
             ))}
           </div>
 
-          {/* Filter panel */}
+          {/* Filter panel — progressive disclosure */}
           {showFilters && (
-            <div className="mt-4 animate-slide-up space-y-4 rounded-xl border border-white/[0.06] bg-white/[0.02] p-4">
+            <div
+              className="mt-4 animate-slide-up space-y-4 rounded-[var(--radius-lg)] p-4"
+              style={{ background: 'var(--co-bg-2)', border: '1px solid var(--co-border)' }}
+            >
               {/* Category filter */}
               <div>
-                <p className="section-label mb-2">Category</p>
+                <p className="label mb-2.5">Category</p>
                 <div className="flex flex-wrap gap-1.5">
                   <button
                     onClick={() => updateFilter('category', null)}
-                    className={cn('chip', !category && 'chip-active')}
+                    className={cn('pill', !category && 'pill-active')}
                   >
                     All
                   </button>
@@ -180,7 +195,7 @@ export default function FeedPage() {
                     <button
                       key={cat.value}
                       onClick={() => updateFilter('category', category === cat.value ? null : cat.value)}
-                      className={cn('chip', category === cat.value && 'chip-active')}
+                      className={cn('pill', category === cat.value && 'pill-active')}
                     >
                       {cat.label}
                     </button>
@@ -190,13 +205,13 @@ export default function FeedPage() {
 
               {/* Type filter */}
               <div>
-                <p className="section-label mb-2">Type</p>
+                <p className="label mb-2.5">Type</p>
                 <div className="flex flex-wrap gap-1.5">
                   {TYPE_OPTIONS.map((opt) => (
                     <button
                       key={opt.value}
                       onClick={() => updateFilter('type', type === opt.value ? null : opt.value || null)}
-                      className={cn('chip', type === (opt.value || null) && 'chip-active')}
+                      className={cn('pill', type === (opt.value || null) && 'pill-active')}
                     >
                       {opt.label}
                     </button>
@@ -211,8 +226,9 @@ export default function FeedPage() {
                     router.push('/feed')
                     setShowFilters(false)
                   }}
-                  className="text-xs text-zinc-600 hover:text-zinc-400 transition-colors"
+                  className="flex items-center gap-1.5 text-xs text-co-text-3 transition-colors hover:text-co-text"
                 >
+                  <X className="h-3.5 w-3.5" />
                   Clear all filters
                 </button>
               )}
@@ -221,9 +237,8 @@ export default function FeedPage() {
         </div>
       </div>
 
-      {/* Content */}
+      {/* ── Content ── */}
       <div className="mx-auto max-w-6xl px-4 py-6 md:px-6">
-        {/* Grid */}
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {items.map((item) => (
             <CivicItemCard
@@ -240,16 +255,21 @@ export default function FeedPage() {
 
         {/* Empty state */}
         {!isLoading && items.length === 0 && (
-          <div className="flex flex-col items-center justify-center rounded-2xl border border-white/[0.06] bg-zinc-900/50 py-20 text-center">
-            <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-white/[0.06] bg-white/[0.04]">
-              <SlidersHorizontal className="h-6 w-6 text-zinc-600" />
+          <div
+            className="flex flex-col items-center justify-center rounded-[var(--radius-lg)] border border-co-border bg-co-bg-2 py-20 text-center"
+          >
+            <div
+              className="mb-4 flex h-12 w-12 items-center justify-center rounded-[var(--radius)]"
+              style={{ background: 'var(--co-bg-3)', border: '1px solid var(--co-border)' }}
+            >
+              <SlidersHorizontal className="h-5 w-5 text-co-text-3" />
             </div>
-            <h3 className="mb-1.5 font-semibold text-zinc-200">No issues found</h3>
-            <p className="text-sm text-zinc-500">Try adjusting your filters or check back for new issues</p>
+            <h3 className="mb-1.5 font-semibold text-co-text">No issues found</h3>
+            <p className="text-sm text-co-text-3">Try adjusting your filters or check back for new issues</p>
             {activeFiltersCount > 0 && (
               <button
                 onClick={() => router.push('/feed')}
-                className="mt-5 btn-secondary text-sm"
+                className="btn btn-secondary mt-5 text-sm"
               >
                 Clear Filters
               </button>
@@ -262,19 +282,23 @@ export default function FeedPage() {
           <div className="mt-8 flex justify-center">
             <button
               onClick={handleLoadMore}
-              className="btn-secondary px-8 py-2.5"
+              className="btn btn-secondary px-8"
             >
               Load More Issues
             </button>
           </div>
         )}
 
-        {/* Loading more */}
+        {/* Loading more indicator */}
         {isLoading && items.length > 0 && (
-          <div className="mt-8 flex justify-center gap-2">
-            <div className="h-1 w-1 animate-bounce rounded-full bg-zinc-600" style={{ animationDelay: '0ms' }} />
-            <div className="h-1 w-1 animate-bounce rounded-full bg-zinc-600" style={{ animationDelay: '150ms' }} />
-            <div className="h-1 w-1 animate-bounce rounded-full bg-zinc-600" style={{ animationDelay: '300ms' }} />
+          <div className="mt-8 flex justify-center gap-1.5">
+            {[0, 150, 300].map((delay) => (
+              <div
+                key={delay}
+                className="h-1.5 w-1.5 animate-bounce rounded-full"
+                style={{ background: 'var(--co-border-2)', animationDelay: `${delay}ms` }}
+              />
+            ))}
           </div>
         )}
       </div>
