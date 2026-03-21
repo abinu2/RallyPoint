@@ -16,6 +16,7 @@ import {
   MapPin,
 } from 'lucide-react'
 import { UserRole } from '@prisma/client'
+import { NotificationBell } from '@/components/layout/NotificationBell'
 
 interface NavItem {
   icon: React.ComponentType<{ className?: string; style?: React.CSSProperties }>
@@ -292,7 +293,7 @@ export function AppShell({ user, children }: AppShellProps) {
 
           <WordmarkLogo size="sm" />
 
-          <div className="w-8" />
+          <NotificationBell />
         </header>
 
         {/* Page content */}

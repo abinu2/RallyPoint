@@ -12,6 +12,12 @@ import { AISummarySection } from '@/components/civic/AISummarySection'
 import { CommunityDiscussion } from '@/components/community/CommunityDiscussion'
 import { ArrowLeft, ExternalLink, CheckCircle2, Users } from 'lucide-react'
 import { EngagementAction, ThreadType } from '@prisma/client'
+import dynamic from 'next/dynamic'
+
+const IssueMapPreview = dynamic(
+  () => import('@/components/maps/IssueMap').then((m) => m.IssueMapPreview),
+  { ssr: false }
+)
 
 export default function IssueDetailPage() {
   const params = useParams()
@@ -22,6 +28,8 @@ export default function IssueDetailPage() {
   const [activeTab, setActiveTab] = useState<'summary' | 'details' | 'discussion' | 'updates'>(
     'summary'
   )
+  const [comments, setComments] = useState<any[]>([])
+  const [commentsLoaded, setCommentsLoaded] = useState(false)
 
   useEffect(() => {
     const fetchItem = async () => {
@@ -41,6 +49,18 @@ export default function IssueDetailPage() {
 
     fetchItem()
   }, [slug])
+
+  // Fetch comments when discussion tab is opened
+  useEffect(() => {
+    if (activeTab !== 'discussion' || commentsLoaded) return
+    fetch(`/api/civic-items/${slug}/comments`)
+      .then((r) => r.json())
+      .then((data) => {
+        if (data.success) setComments(data.data || [])
+        setCommentsLoaded(true)
+      })
+      .catch(() => setCommentsLoaded(true))
+  }, [activeTab, slug, commentsLoaded])
 
   const handleEngage = async (action: EngagementAction) => {
     if (!item) return
@@ -85,8 +105,11 @@ export default function IssueDetailPage() {
       throw new Error(data.error || 'Failed to post comment')
     }
 
-    // Refresh comments (in a real app, you'd update state optimistically)
-    window.location.reload()
+    // Optimistically add the new comment to the list
+    if (data.data) {
+      setComments((prev) => [data.data, ...prev])
+      setItem((prev: any) => prev ? { ...prev, commentCount: (prev.commentCount || 0) + 1 } : prev)
+    }
   }
 
   if (isLoading) {
@@ -245,7 +268,7 @@ export default function IssueDetailPage() {
           {activeTab === 'discussion' && (
             <CommunityDiscussion
               civicItemSlug={slug}
-              initialComments={[]} // Would be fetched from API
+              initialComments={comments}
               totalCount={item.commentCount}
               onPostComment={handlePostComment}
             />
@@ -292,15 +315,28 @@ export default function IssueDetailPage() {
 
         {/* Right: Action Ladder (1/3) */}
         <div className="lg:col-span-1">
-          <div className="sticky top-4">
+          <div className="sticky top-4 space-y-4">
             <ActionLadder
               civicItemId={item.id}
               slug={slug}
+              title={item.title}
+              summary={item.summary}
+              districtIds={item.districtIds || []}
               userActions={item.userEngagement?.actions || []}
               allowsOnlineSignature={item.allowsOnlineSignature}
               officialActionUrl={item.officialActionUrl}
               onEngage={handleEngage}
             />
+
+            {/* Map preview */}
+            {item.latitude && item.longitude && (
+              <IssueMapPreview
+                latitude={item.latitude}
+                longitude={item.longitude}
+                title={item.title}
+                category={item.categories?.[0]}
+              />
+            )}
           </div>
         </div>
       </div>
