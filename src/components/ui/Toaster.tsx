@@ -9,16 +9,14 @@ export function Toaster() {
       toastOptions={{
         classNames: {
           toast:
-            'group toast group-[.toaster]:bg-white group-[.toaster]:text-slate-900 group-[.toaster]:border-slate-200 group-[.toaster]:shadow-lg',
-          description: 'group-[.toast]:text-slate-600',
-          actionButton:
-            'group-[.toast]:bg-orange-600 group-[.toast]:text-white',
-          cancelButton:
-            'group-[.toast]:bg-slate-100 group-[.toast]:text-slate-600',
-          error: 'group-[.toaster]:bg-red-50 group-[.toaster]:border-red-200',
-          success: 'group-[.toaster]:bg-green-50 group-[.toaster]:border-green-200',
-          warning: 'group-[.toaster]:bg-yellow-50 group-[.toaster]:border-yellow-200',
-          info: 'group-[.toaster]:bg-blue-50 group-[.toaster]:border-blue-200',
+            'group toast group-[.toaster]:bg-zinc-900 group-[.toaster]:text-zinc-100 group-[.toaster]:border-white/[0.08] group-[.toaster]:shadow-[0_8px_32px_rgba(0,0,0,0.5)]',
+          description: 'group-[.toast]:text-zinc-400',
+          actionButton: 'group-[.toast]:bg-orange-500 group-[.toast]:text-white',
+          cancelButton: 'group-[.toast]:bg-white/[0.06] group-[.toast]:text-zinc-400',
+          error: 'group-[.toaster]:border-red-500/25 group-[.toaster]:bg-red-500/10',
+          success: 'group-[.toaster]:border-emerald-500/25 group-[.toaster]:bg-emerald-500/10',
+          warning: 'group-[.toaster]:border-yellow-500/25 group-[.toaster]:bg-yellow-500/10',
+          info: 'group-[.toaster]:border-blue-500/25 group-[.toaster]:bg-blue-500/10',
         },
       }}
     />

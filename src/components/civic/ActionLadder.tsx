@@ -17,6 +17,8 @@ import {
   Check,
   Lock,
 } from 'lucide-react'
+import { ContactRepFlow } from '@/components/civic/ContactRepFlow'
+import { toast } from 'sonner'
 
 interface ActionStep {
   action: EngagementAction | 'LEARN_MORE' | 'OFFICIAL_ACTION'
@@ -31,6 +33,9 @@ interface ActionStep {
 interface ActionLadderProps {
   civicItemId: string
   slug: string
+  title?: string
+  summary?: string
+  districtIds?: string[]
   userActions: EngagementAction[]
   allowsOnlineSignature: boolean
   officialActionUrl?: string | null
@@ -43,6 +48,9 @@ interface ActionLadderProps {
 export function ActionLadder({
   civicItemId,
   slug,
+  title = '',
+  summary = '',
+  districtIds = [],
   userActions,
   allowsOnlineSignature,
   officialActionUrl,
@@ -52,6 +60,7 @@ export function ActionLadder({
   className,
 }: ActionLadderProps) {
   const [loadingAction, setLoadingAction] = useState<string | null>(null)
+  const [showContactFlow, setShowContactFlow] = useState(false)
   const hasCompleted = (action: EngagementAction | string) => {
     if (action === 'LEARN_MORE') return userActions.includes('VIEW')
     if (action === 'OFFICIAL_ACTION') return false // Never mark external actions as completed
@@ -170,13 +179,18 @@ export function ActionLadder({
         }
       } else {
         await navigator.clipboard.writeText(url)
-        alert('Link copied to clipboard!')
+        toast.success('Link copied to clipboard!')
       }
       return
     }
 
     if (step.action === 'COMMENT') {
       document.getElementById('comments')?.scrollIntoView({ behavior: 'smooth' })
+      return
+    }
+
+    if (step.action === 'CONTACT_REP') {
+      setShowContactFlow(true)
       return
     }
 
@@ -293,6 +307,24 @@ export function ActionLadder({
           />
         </div>
       </div>
+
+      {showContactFlow && (
+        <ContactRepFlow
+          civicItem={{
+            id: civicItemId,
+            title,
+            summary,
+            slug,
+            districtIds,
+          }}
+          onClose={() => setShowContactFlow(false)}
+          onComplete={() => {
+            if (onEngage) {
+              onEngage('CONTACT_REP' as EngagementAction).catch(() => {})
+            }
+          }}
+        />
+      )}
     </div>
   )
 }

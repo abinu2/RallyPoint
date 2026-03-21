@@ -5,10 +5,6 @@
 
 import { z } from 'zod'
 
-/**
- * Environment variable schema
- * Add all required and optional env vars here
- */
 const envSchema = z.object({
   // Node environment
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
@@ -20,12 +16,10 @@ const envSchema = z.object({
   REDIS_URL: z.string().url('REDIS_URL must be a valid Redis connection string'),
 
   // Clerk Authentication
-  NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: z
-    .string()
-    .min(1, 'NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY is required'),
+  NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: z.string().min(1, 'NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY is required'),
   CLERK_SECRET_KEY: z.string().min(1, 'CLERK_SECRET_KEY is required'),
-  CLERK_WEBHOOK_SECRET: z.string().min(1, 'CLERK_WEBHOOK_SECRET is required for webhook security'),
-
+  // Only required for the /api/webhooks/clerk endpoint — not needed for the app to run
+  CLERK_WEBHOOK_SECRET: z.string().optional(),
 
   // Application URLs
   NEXT_PUBLIC_SITE_URL: z
@@ -53,9 +47,13 @@ const envSchema = z.object({
     .optional()
     .default(30),
 
-  // Geocoding API (optional, for production upgrade)
+  // Geocoding (optional)
   GOOGLE_MAPS_API_KEY: z.string().optional(),
   NOMINATIM_API_URL: z.string().url().optional(),
+
+  // Tinyfish web scraping (optional — used by seed script)
+  TINYFISH_API_KEY: z.string().optional(),
+  TINYFISH_URL: z.string().url().optional().default('https://agent.tinyfish.ai/v1/automation/run-sse'),
 
   // Analytics (optional)
   NEXT_PUBLIC_GA_ID: z.string().optional(),
@@ -82,18 +80,9 @@ const envSchema = z.object({
     .optional(),
 })
 
-/**
- * Validated environment variables
- * Use this instead of process.env for type safety
- */
 export type Env = z.infer<typeof envSchema>
 
-/**
- * Parse and validate environment variables
- * Throws detailed error if validation fails
- */
 function parseEnv(): Env {
-  // Allow skipping validation in certain contexts (e.g., build time)
   if (process.env.SKIP_ENV_VALIDATION === 'true') {
     console.warn('⚠️  Environment validation skipped')
     return process.env as unknown as Env
@@ -105,78 +94,40 @@ function parseEnv(): Env {
     if (error instanceof z.ZodError) {
       console.error('❌ Environment validation failed:')
       console.error('')
-
       error.issues.forEach((err) => {
         const path = err.path.join('.')
         console.error(`  ${path}: ${err.message}`)
       })
-
       console.error('')
       console.error('Please check your .env file and ensure all required variables are set.')
       console.error('See .env.example for reference.')
       console.error('')
-
       throw new Error('Environment validation failed')
     }
-
     throw error
   }
 }
 
-/**
- * Validated environment variables
- * Access using: env.DATABASE_URL, env.CLERK_SECRET_KEY, etc.
- */
 export const env = parseEnv()
 
-/**
- * Helper: Check if running in production
- */
 export const isProduction = env.NODE_ENV === 'production'
-
-/**
- * Helper: Check if running in development
- */
 export const isDevelopment = env.NODE_ENV === 'development'
-
-/**
- * Helper: Check if running in test
- */
 export const isTest = env.NODE_ENV === 'test'
 
-/**
- * Helper: Get database connection options
- */
 export function getDatabaseConfig() {
   return {
     url: env.DATABASE_URL,
-    // Add pooling and connection limits in production
-    ...(isProduction && {
-      pool: {
-        min: 2,
-        max: 10,
-      },
-    }),
+    ...(isProduction && { pool: { min: 2, max: 10 } }),
   }
 }
 
-/**
- * Helper: Get Redis connection options
- */
 export function getRedisConfig() {
   return {
     url: env.REDIS_URL,
-    // Add connection options for production
-    ...(isProduction && {
-      maxRetriesPerRequest: 3,
-      enableReadyCheck: true,
-    }),
+    ...(isProduction && { maxRetriesPerRequest: 3, enableReadyCheck: true }),
   }
 }
 
-/**
- * Helper: Get feature flags
- */
 export function getFeatureFlags() {
   return {
     aiSummaries: env.ENABLE_AI_SUMMARIES,
@@ -185,9 +136,6 @@ export function getFeatureFlags() {
   }
 }
 
-/**
- * Helper: Get rate limit configuration
- */
 export function getRateLimitConfig() {
   return {
     commentsPerHour: env.RATE_LIMIT_COMMENTS_PER_HOUR || 10,
@@ -195,29 +143,17 @@ export function getRateLimitConfig() {
   }
 }
 
-/**
- * Startup validation
- * Call this in your app initialization to fail fast on misconfiguration
- */
 export function validateEnvironment(): void {
   console.log('🔍 Validating environment variables...')
-
   try {
     parseEnv()
     console.log('✅ Environment validation passed')
-
-    // Additional runtime checks
     if (isProduction) {
       if (!env.SECURITY_SALT) {
-        console.warn(
-          '⚠️  SECURITY_SALT not set in production. IP hashing will use default (less secure).'
-        )
+        console.warn('⚠️  SECURITY_SALT not set in production. IP hashing will use default (less secure).')
       }
-
       if (!env.NEXT_PUBLIC_SITE_URL.startsWith('https://')) {
-        console.warn(
-          '⚠️  NEXT_PUBLIC_SITE_URL should use HTTPS in production for security.'
-        )
+        console.warn('⚠️  NEXT_PUBLIC_SITE_URL should use HTTPS in production for security.')
       }
     }
   } catch (error) {

@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls:*)",
+      "Bash(git diff:*)",
+      "Bash(npx prisma:*)",
+      "Bash(grep:*)",
+      "Bash(find /mnt/c/Users/allan/Documents/GitHub/RallyPoint/src/lib -name *.ts)",
+      "Bash(node -e \"const { ZodSchema } = require\\(''/mnt/c/Users/allan/Documents/GitHub/RallyPoint/node_modules/zod''\\); console.log\\(''ZodSchema:'', typeof ZodSchema\\)\")",
+      "Bash(node:*)"
+    ]
+  }
+}

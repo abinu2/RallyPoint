@@ -9,6 +9,24 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      colors: {
+        co: {
+          bg:       'var(--co-bg)',
+          'bg-2':   'var(--co-bg-2)',
+          'bg-3':   'var(--co-bg-3)',
+          'bg-inv': 'var(--co-bg-inv)',
+          text:     'var(--co-text)',
+          'text-2': 'var(--co-text-2)',
+          'text-3': 'var(--co-text-3)',
+          'text-inv': 'var(--co-text-inv)',
+          border:   'var(--co-border)',
+          'border-2': 'var(--co-border-2)',
+          brand:    'var(--co-brand)',
+          'brand-h': 'var(--co-brand-h)',
+          'brand-bg': 'var(--co-brand-bg)',
+          'brand-bg2': 'var(--co-brand-bg2)',
+        },
+      },
       fontFamily: {
         serif: ['var(--font-serif)', 'Georgia', 'serif'],
         sans:  ['var(--font-sans)',  'system-ui', 'sans-serif'],

@@ -161,6 +161,7 @@ model User {
   reviewedFlags        ModerationFlag[]  @relation("Reviewer")
   auditLogs            AuditLog[]
   fraudSignals         FraudSignal[]
+  notifications        Notification[]
 
   @@index([clerkId])
   @@index([email])
@@ -421,4 +422,28 @@ model FraudSignal {
 
   @@index([userId])
   @@index([resolved])
+}
+
+enum NotificationType {
+  DEADLINE_APPROACHING
+  ISSUE_UPDATE
+  MILESTONE_REACHED
+  COMMENT_REPLY
+  MODERATION_ACTION
+}
+
+model Notification {
+  id        String           @id @default(uuid()) @db.Uuid
+  userId    String           @db.Uuid
+  type      NotificationType
+  title     String
+  body      String
+  linkUrl   String?
+  read      Boolean          @default(false)
+  createdAt DateTime         @default(now())
+
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, read])
+  @@index([userId, createdAt])
 }

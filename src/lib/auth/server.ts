@@ -21,7 +21,7 @@ export async function getCurrentUser() {
     return null
   }
 
-  // Upsert user in our database
+  // Use atomic upsert to avoid race conditions on concurrent first-login requests
   const user = await prisma.user.upsert({
     where: { clerkId: userId },
     update: {
@@ -47,10 +47,23 @@ export async function getCurrentUser() {
 }
 
 /**
- * Requires authentication - redirects to sign-in if not authenticated
- * Throws error if user not found in database
+ * Requires authentication - redirects to sign-in if not authenticated.
+ * For API routes, throws an error instead of redirecting.
  */
 export async function requireAuth() {
+  const user = await getCurrentUser()
+
+  if (!user) {
+    throw new Error('Unauthorized')
+  }
+
+  return user
+}
+
+/**
+ * Requires authentication from a page/layout - redirects to sign-in if not authenticated
+ */
+export async function requireAuthPage() {
   const user = await getCurrentUser()
 
   if (!user) {

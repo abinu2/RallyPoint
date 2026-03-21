@@ -2,7 +2,7 @@
 
 import { formatSupport } from '@/lib/utils/format'
 import { cn } from '@/lib/utils/cn'
-import { Check } from 'lucide-react'
+import { CheckCircle2 } from 'lucide-react'
 
 interface SupportBarProps {
   currentSupport: number
@@ -20,10 +20,10 @@ export function SupportBar({
   animated = true,
 }: SupportBarProps) {
   if (!targetSupport) {
-    // No target support - just show count
     return (
-      <div className={cn('text-sm text-slate-600', className)}>
-        <span className="font-semibold">{currentSupport.toLocaleString()}</span> supporters
+      <div className={cn('text-xs text-co-text-3', className)}>
+        <span className="font-semibold text-co-text">{currentSupport.toLocaleString()}</span>{' '}
+        supporters
       </div>
     )
   }
@@ -31,58 +31,37 @@ export function SupportBar({
   const percentage = Math.min(100, (currentSupport / targetSupport) * 100)
   const isComplete = currentSupport >= targetSupport
 
-  // Calculate milestone markers at 25%, 50%, 75%, 100%
-  const milestones = [25, 50, 75, 100]
-
   return (
     <div className={cn('space-y-2', className)}>
-      {/* Progress bar */}
-      <div className="relative h-3 w-full overflow-hidden rounded-full bg-slate-200">
+      <div className="progress-track">
         <div
           className={cn(
-            'h-full rounded-full transition-all duration-500 ease-out',
-            isComplete
-              ? 'bg-gradient-to-r from-green-500 to-green-600'
-              : 'bg-gradient-to-r from-orange-500 to-orange-600',
-            animated && 'animate-in slide-in-from-left'
+            'progress-fill',
+            isComplete && 'from-emerald-500 to-emerald-400',
+            animated && 'animate-in slide-in-from-left duration-700'
           )}
           style={{ width: `${percentage}%` }}
         />
-
-        {/* Milestone markers */}
-        {milestones.map((milestone) => {
-          const isPassed = percentage >= milestone
-          return (
-            <div
-              key={milestone}
-              className="absolute top-0 bottom-0 w-0.5 bg-white/30"
-              style={{ left: `${milestone}%` }}
-            >
-              {isPassed && milestone !== 100 && (
-                <div className="absolute -top-1 -left-1.5 h-2 w-2 rounded-full bg-white" />
-              )}
-            </div>
-          )
-        })}
       </div>
 
-      {/* Text display */}
       {showText && (
-        <div className="flex items-center justify-between text-sm">
-          <div className="flex items-center gap-2">
-            {isComplete && (
-              <div className="flex items-center gap-1 text-green-600">
-                <Check className="h-4 w-4" />
-                <span className="font-medium">Goal reached!</span>
-              </div>
-            )}
-            {!isComplete && (
-              <span className="text-slate-700">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-1.5">
+            {isComplete ? (
+              <span className="flex items-center gap-1 text-xs font-medium" style={{ color: 'var(--co-success)' }}>
+                <CheckCircle2 className="h-3.5 w-3.5" />
+                Goal reached!
+              </span>
+            ) : (
+              <span className="text-xs text-co-text-3">
                 {formatSupport(currentSupport, targetSupport)}
               </span>
             )}
           </div>
-          <span className="text-slate-500">
+          <span
+            className="text-xs font-semibold"
+            style={{ color: isComplete ? 'var(--co-success)' : 'var(--co-brand)' }}
+          >
             {percentage.toFixed(0)}%
           </span>
         </div>

@@ -1,40 +1,33 @@
 import Link from 'next/link'
-import { FileQuestion, Home, Search } from 'lucide-react'
+import { Home, Compass } from 'lucide-react'
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4">
-      <div className="w-full max-w-md text-center">
-        <div className="mb-6 flex justify-center">
-          <div className="rounded-full bg-slate-100 p-4">
-            <FileQuestion className="h-12 w-12 text-slate-400" />
-          </div>
+    <div className="flex min-h-screen items-center justify-center bg-co-bg px-4">
+      <div className="w-full max-w-sm text-center">
+        <div
+          className="display mb-2"
+          style={{ fontSize: 'var(--fs-5xl)', color: 'var(--co-border-2)', lineHeight: 1 }}
+        >
+          404
         </div>
-
-        <h1 className="mb-3 text-6xl font-bold text-slate-900">404</h1>
-
-        <h2 className="mb-3 text-2xl font-bold text-slate-900">
+        <h1
+          className="display mb-3"
+          style={{ fontSize: 'var(--fs-xl)', color: 'var(--co-text)' }}
+        >
           Page not found
-        </h2>
-
-        <p className="mb-8 text-slate-600">
-          The page you're looking for doesn't exist or has been moved.
+        </h1>
+        <p className="mb-8 text-sm leading-relaxed text-co-text-3">
+          The page you&apos;re looking for doesn&apos;t exist or has been moved.
         </p>
 
-        <div className="flex flex-col gap-3">
-          <Link
-            href="/feed"
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-orange-600 px-6 py-3 font-medium text-white hover:bg-orange-700"
-          >
+        <div className="flex flex-col gap-2.5">
+          <Link href="/feed" className="btn btn-primary justify-center">
             <Home className="h-4 w-4" />
-            Go to Home
+            Go to Feed
           </Link>
-
-          <Link
-            href="/discover"
-            className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-6 py-3 font-medium text-slate-700 hover:bg-slate-50"
-          >
-            <Search className="h-4 w-4" />
+          <Link href="/discover" className="btn btn-secondary justify-center">
+            <Compass className="h-4 w-4" />
             Discover Issues
           </Link>
         </div>
